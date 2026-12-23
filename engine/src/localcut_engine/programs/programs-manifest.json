@@ -1,47 +1,47 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-12-23",
   "programs": [
     {
       "id": "ffmpeg",
-      "version": "9.0.2",
+      "version": "9.1",
       "license": "LGPL-3.0-or-later",
       "assets": [
         {
           "platform": "windows-x64",
-          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-win64-lgpl-9.0.zip",
-          "size": 171535354,
-          "sha256": "6b264b9e6019103f601d98c292bd332fd87acf1c5e941ddff4fb71760fe63432",
+          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-win64-lgpl-9.1.zip",
+          "size": 178485182,
+          "sha256": "b6542fbb6d391bab3c52f77210e2403b3804b90241c3099f8497d8f4ca772536",
           "format": "zip",
           "files": [
             {
-              "member": "ffmpeg-n9.0.2-17-g2a571b6068-win64-lgpl-9.0/bin/ffprobe.exe",
+              "member": "ffmpeg-n9.1-7-gb19b76de55-win64-lgpl-9.1/bin/ffprobe.exe",
               "path": "ffprobe.exe",
-              "size": 134296064
+              "size": 138182656
             },
             {
-              "member": "ffmpeg-n9.0.2-17-g2a571b6068-win64-lgpl-9.0/bin/ffmpeg.exe",
+              "member": "ffmpeg-n9.1-7-gb19b76de55-win64-lgpl-9.1/bin/ffmpeg.exe",
               "path": "ffmpeg.exe",
-              "size": 134497280
+              "size": 138398208
             }
           ]
         },
         {
           "platform": "linux-x64",
-          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0.tar.xz",
-          "size": 137863452,
-          "sha256": "2d41cbea0ca1a15029b638330740f78d6f5aeb062355bf425433fc938705350a",
+          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-n9.1-7-gb19b76de55-linux64-lgpl-9.1.tar.xz",
+          "size": 58722972,
+          "sha256": "bf268ec74d429d326b1aabcce78012d463f383ada0a2d1c438f9343a753cb1d6",
           "format": "tar.xz",
           "files": [
             {
-              "member": "ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0/bin/ffprobe",
+              "member": "ffmpeg-n9.1-7-gb19b76de55-linux64-lgpl-9.1/bin/ffprobe",
               "path": "ffprobe",
-              "size": 142305128
+              "size": 145711568
             },
             {
-              "member": "ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0/bin/ffmpeg",
+              "member": "ffmpeg-n9.1-7-gb19b76de55-linux64-lgpl-9.1/bin/ffmpeg",
               "path": "ffmpeg",
-              "size": 142534568
+              "size": 145953296
             }
           ]
         }
