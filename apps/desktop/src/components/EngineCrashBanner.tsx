@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { t } from "../i18n";
 import { useApp } from "../store";
 import { crashReport } from "../lib/crashReport";
+import { ReportLink } from "./ReportProblem";
 import { Tip } from "./Tooltip";
 
 /**
@@ -95,6 +96,7 @@ export function EngineCrashBanner() {
             {copied ? t("errors.engineReportCopied") : t("errors.engineCopyReport")}
           </button>
         </Tip>
+        <ReportLink context={{ kind: "crash", crash: engineCrash }} />
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import { useApp } from "../store";
 import { Alert } from "./Alert";
 import { BrandMark } from "./BrandMark";
 import { OPEN_SHORTCUTS_EVENT } from "./Help";
+import { openReport } from "./ReportProblem";
 import { SpecChips } from "./SpecChips";
 import { Tip } from "./Tooltip";
 
@@ -291,9 +292,10 @@ function isNewer(candidate: string, current: string): boolean {
 }
 
 /**
- * The four things someone can do when they need help, in the order they
- * escalate: copy a line, package the details, read the log yourself, or
- * find out which key you were looking for.
+ * What someone can do when they need help. Reporting the problem comes
+ * first, as the one that ends with somebody else looking at it; then the
+ * rest in the order they escalate: copy a line, package the details, read
+ * the log yourself, or find out which key you were looking for.
  */
 function SupportActions() {
   const system = useApp((state) => state.system);
@@ -387,6 +389,11 @@ function SupportActions() {
   return (
     <>
       <div className="about-actions">
+        <Tip label={t("report.open")} hint={t("report.openHint")}>
+          <button className="btn-outline" onClick={() => openReport()}>
+            {t("report.open")}
+          </button>
+        </Tip>
         <Tip label={t("settings.about.copy")} hint={t("settings.about.copyTipHint")}>
           <button className="btn-ghost" onClick={copyDiagnostics}>
             {copied ? t("settings.about.copied") : t("settings.about.copy")}

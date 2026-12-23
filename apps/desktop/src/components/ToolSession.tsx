@@ -13,6 +13,7 @@ import { shortDuration } from "../lib/time";
 import { isToolSession, toolLabel } from "../lib/tools";
 import { ModelsPopover } from "./ModelsPopover";
 import { ReadinessBanner, useReadinessGuard } from "./Readiness";
+import { ReportLink } from "./ReportProblem";
 import { StatusRing } from "./StatusRing";
 import { Tip } from "./Tooltip";
 import { PromotedTo } from "./Provenance";
@@ -566,7 +567,12 @@ export function ToolSession() {
         </div>
       )}
 
-      {shown.error && <div className="banner error">{shown.error}</div>}
+      {shown.error && (
+        <div className="banner error tool-error">
+          <span>{shown.error}</span>
+          <ReportLink context={{ kind: "node", node: shown }} />
+        </div>
+      )}
       {!done && !shown.error && (
         <div className="banner">{t("toolSession.generating", { stage: stageLabel })}</div>
       )}

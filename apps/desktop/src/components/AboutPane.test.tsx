@@ -363,6 +363,18 @@ describe("support", () => {
     window.removeEventListener("localcut:open-shortcuts", opened);
   });
 
+  it("opens the one problem report rather than a dialog of its own", async () => {
+    // App hosts it, for every entry point at once; a copy here would be a
+    // second place the redaction could be forgotten.
+    const opened = vi.fn();
+    window.addEventListener("localcut:report-problem", opened);
+    await mount();
+    fireEvent.click(screen.getByRole("button", { name: t("report.open") }));
+    expect(opened).toHaveBeenCalledTimes(1);
+    expect((opened.mock.calls[0][0] as CustomEvent).detail).toEqual({ kind: "general" });
+    window.removeEventListener("localcut:report-problem", opened);
+  });
+
   it("hands the licenses modal back to Settings, which owns it", async () => {
     await mount();
     fireEvent.click(screen.getByText(t("settings.about.licenses")));
