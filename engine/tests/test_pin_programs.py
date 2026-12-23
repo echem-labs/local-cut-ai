@@ -7,6 +7,11 @@ releases since July and the assets a pin could take), so nothing here
 touches the network. A case the recording does not hold, such as two
 BtbN runs on one last day of a month, is made by changing a copy of it.
 
+The rules are held to the pins of that day, cut down the same way, in
+fixtures/programs-manifest-2026-10-21.json. Every bump moves
+programs-manifest.json past the recording. Against the pins it holds
+then, the recording has nothing newer for a rule to find.
+
 Measuring an archive is not tested here: the script refuses a pin it
 cannot reproduce byte for byte. program-pins.yml runs it against
 every pinned program on a pull request that changes the script.
@@ -48,6 +53,13 @@ def _fixture(name: str):
 
 
 def _manifest() -> dict:
+    """The pins as they stood when the fixtures were recorded."""
+    return json.loads(
+        (FIXTURES.parent / "programs-manifest-2026-10-21.json").read_text(encoding="utf-8")
+    )
+
+
+def _live_manifest() -> dict:
     return json.loads(
         (ENGINE / "src/localcut_engine/programs/programs-manifest.json").read_text(encoding="utf-8")
     )
@@ -354,7 +366,10 @@ def test_a_link_written_with_a_leading_dot_slash_is_pinned_bare(monkeypatch):
             ],
         ),
     )
-    entry = pins.measure_ollama(None, release, _pin("ollama")).entry
+    # A pin keeps every field of the entry it replaces that it does not
+    # measure, so the entry it starts from is the one the manifest has now.
+    pinned = next(p for p in _live_manifest()["programs"] if p["id"] == "ollama")
+    entry = pins.measure_ollama(None, release, pinned).entry
     linux = next(asset for asset in entry["assets"] if asset["platform"] == "linux-x64")
     soname = next(kept for kept in linux["files"] if kept["path"].endswith("libcublas.so.13"))
     assert soname["link"] == "libcublas.so.13.1.1.3"
