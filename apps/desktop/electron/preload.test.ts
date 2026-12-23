@@ -41,6 +41,7 @@ describe("the exposed surface", () => {
       "exportSupportBundle",
       "getEngineConnection",
       "getProviderKeyPresence",
+      "getReportFacts",
       "getSystemTextScale",
       "inspectPairing",
       "notifyDone",
