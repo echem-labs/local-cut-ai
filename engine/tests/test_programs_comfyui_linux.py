@@ -439,9 +439,16 @@ def _tar(path: Path, members: list[tuple[str, bytes | str | None]]) -> Path:
 
 
 def _wheel(path: Path, members: dict[str, bytes]) -> Path:
+    """A wheel whose bytes depend only on its members. Builds share wheel
+    files, so each build writes the same one again, and a zip stamps every
+    member with the time to the nearest 2 seconds. Two writes either side of
+    a tick left the file with a SHA-256 other than the one the first build's
+    lock recorded, and setup refused it as a checksum mismatch."""
     with zipfile.ZipFile(path, "w") as out:
         for name, data in members.items():
-            out.writestr(name, data)
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o600 << 16  # what writestr gives a file
+            out.writestr(info, data)
     return path
 
 
