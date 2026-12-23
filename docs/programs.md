@@ -491,7 +491,7 @@ answered after the end.
 {
   "platform": "linux-x64",
   "programs_dir": "/home/me/.localcut/programs",
-  "programs_bytes": 2539916741,
+  "programs_bytes": 2546741904,
   "disk_free_bytes": 15032385536,
   "bin_dir": "/home/me/.localcut/bin",
   "models_dir": "/home/me/.localcut/models",
@@ -503,12 +503,12 @@ answered after the end.
       "source": "managed",
       "location": "/home/me/.localcut/programs/ffmpeg/ffmpeg",
       "setting": "LOCALCUT_FFMPEG_BIN",
-      "version": "9.0.2",
+      "version": "9.1",
       "checks": { "draws_text": true },
       "managed": {
         "location": "/home/me/.localcut/programs/ffmpeg",
-        "bytes": 284840110,
-        "version": "9.0.2",
+        "bytes": 291665273,
+        "version": "9.1",
         "current": true,
         "in_use": true
       },
@@ -516,10 +516,10 @@ answered after the end.
         "available": true,
         "unavailable_reason": null,
         "takes_effect": true,
-        "version": "9.0.2",
+        "version": "9.1",
         "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/...",
-        "download_bytes": 137863452,
-        "install_bytes": 284839696,
+        "download_bytes": 58722972,
+        "install_bytes": 291664864,
         "gpu": null,
         "build": null,
         "builds": [],
@@ -622,8 +622,8 @@ Per program, always in the order `ffmpeg`, `ollama`, `comfyui`:
   (`<data_dir>/bin`), `path` (found on `PATH`, or the bare name when it is
   not), or `default` (a server at its usual address). `location` is a path
   for FFmpeg and a URL for the servers.
-- `version` is the release number the program reports: `9.0.2` for FFmpeg's
-  `n9.0.2-17-g2a571b6068`, the server's own version for Ollama and ComfyUI.
+- `version` is the release number the program reports: `9.1` for FFmpeg's
+  `n9.1-7-gb19b76de55`, the server's own version for Ollama and ComfyUI.
   Null when it reported none, which is the usual answer from an LLM server
   that is not Ollama.
 - `checks` for FFmpeg is `draws_text`: whether it drew a title and a caption
@@ -830,11 +830,11 @@ holds one of its files open (Windows will not move the folder then).
 ### Events on /ws
 
 ```json
-{"type": "program.setup.progress", "program": "ffmpeg", "phase": "downloading", "done": 68157440, "total": 137863452, "bytes_per_s": 3407872}
-{"type": "program.setup.done", "program": "ffmpeg", "version": "9.0.2", "location": "/home/me/.localcut/programs/ffmpeg/ffmpeg", "in_use": true, "draws_text": true}
+{"type": "program.setup.progress", "program": "ffmpeg", "phase": "downloading", "done": 68157440, "total": 58722972, "bytes_per_s": 3407872}
+{"type": "program.setup.done", "program": "ffmpeg", "version": "9.1", "location": "/home/me/.localcut/programs/ffmpeg/ffmpeg", "in_use": true, "draws_text": true}
 {"type": "program.setup.failed", "program": "ffmpeg", "reason": "checksum_mismatch", "error": "the download's SHA-256 is ..."}
 {"type": "program.setup.cancelled", "program": "ffmpeg"}
-{"type": "program.removed", "program": "ffmpeg", "freed_bytes": 284840110}
+{"type": "program.removed", "program": "ffmpeg", "freed_bytes": 291665273}
 {"type": "program.setup.done", "program": "ollama", "version": "0.40.6", "location": "/home/me/.localcut/programs/ollama/bin/ollama", "in_use": true, "draws_text": null, "model": "qwen3:8b"}
 {"type": "program.server", "program": "ollama", "state": "running", "reason": null}
 ```
