@@ -15,11 +15,14 @@ function wordOf(stage: StageView): string {
   return t(`programs.strip.lights.${stage.light}` as MessageKey);
 }
 
+/** What a caller passes as the {link} parameter, for `withLink` to split
+ * the sentence at. */
+export const LINK_SLOT = "\u0000";
+
 /** A sentence from the catalog with a control set into its {link} slot, so
  * word order stays the translator's. */
-function withLink(text: string, link: ReactNode): ReactNode {
-  const SLOT = "\u0000";
-  const [before, after] = text.split(SLOT);
+export function withLink(text: string, link: ReactNode): ReactNode {
+  const [before, after] = text.split(LINK_SLOT);
   return (
     <>
       {before}
@@ -76,7 +79,7 @@ function Said({
     case "noModel": {
       const text = plural("programs.narrate.noModel", narration.stages.length, {
         stages: list(narration.stages.map(stage)),
-        link: "\u0000",
+        link: LINK_SLOT,
       });
       return withLink(
         text,

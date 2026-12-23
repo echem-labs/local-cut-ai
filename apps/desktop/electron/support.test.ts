@@ -12,7 +12,14 @@
 import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-import { bundleEntries, PROGRAM_LOG_LIMIT, programLogEntries, zipEntries } from "./support";
+import {
+  bundleEntries,
+  type FactSources,
+  PROGRAM_LOG_LIMIT,
+  programLogEntries,
+  shellFacts,
+  zipEntries,
+} from "./support";
 
 const SYSTEM = { hardware: { tier: "A", ram_gb: 32 }, backend_mode: "local" };
 const VERSIONS = { app: "0.1.0", engine: "0.1.0", api: 1 };
@@ -168,5 +175,80 @@ describe("the archive itself", () => {
     const central = zip.readUInt32LE(eocd + 16);
     expect(zip.readUInt16LE(6) & 0x0800).toBe(0x0800); // local header
     expect(zip.readUInt16LE(central + 8) & 0x0800).toBe(0x0800); // directory
+  });
+});
+
+describe("the computer's facts for a problem report", () => {
+  const sources = (overrides: Partial<FactSources> = {}): FactSources => ({
+    platform: "win32",
+    arch: "x64",
+    systemVersion: () => "10.0.26100",
+    release: () => "10.0.26100-kernel",
+    homedir: () => "C:\\Users\\Ada Byron",
+    username: () => "Ada Byron",
+    osRelease: () => {
+      throw new Error("not read on this platform");
+    },
+    env: {},
+    ...overrides,
+  });
+
+  it("names the OS version Electron reports plus the folder and account to redact", () => {
+    expect(shellFacts(sources())).toEqual({
+      platform: "win32",
+      version: "10.0.26100",
+      arch: "x64",
+      distro: null,
+      home: "C:\\Users\\Ada Byron",
+      user: "Ada Byron",
+    });
+  });
+
+  it("names a Linux distribution by its os-release PRETTY_NAME", () => {
+    const facts = shellFacts(
+      sources({
+        platform: "linux",
+        osRelease: () => 'NAME="Ubuntu"\nVERSION_ID="26.04"\nPRETTY_NAME="Ubuntu 26.04 LTS"\n',
+      }),
+    );
+    expect(facts.distro).toBe("Ubuntu 26.04 LTS");
+  });
+
+  it("leaves the distribution unknown when os-release cannot be read", () => {
+    const facts = shellFacts(
+      sources({
+        platform: "linux",
+        osRelease: () => {
+          throw new Error("ENOENT");
+        },
+      }),
+    );
+    expect(facts.distro).toBeNull();
+  });
+
+  it("falls back to the kernel release outside Electron", () => {
+    // Plain Node has no getSystemVersion. An empty version would read as a
+    // fact ("version: ") rather than as something the shell could not tell.
+    expect(shellFacts(sources({ systemVersion: undefined })).version).toBe("10.0.26100-kernel");
+  });
+
+  it("still knows whom to redact when the account has no passwd entry", () => {
+    // os.userInfo throws there. The report must still open and must still
+    // strip the name, so the environment's idea of the account stands in.
+    const facts = shellFacts(
+      sources({
+        username: () => {
+          throw new Error("ENOENT: no such file or directory, uv_os_get_passwd");
+        },
+        env: { USER: "ada" },
+      }),
+    );
+    expect(facts.user).toBe("ada");
+  });
+
+  it("answers null rather than an empty string for a folder it cannot read", () => {
+    // An empty home would match the start of every path when redacting.
+    const facts = shellFacts(sources({ homedir: () => "", env: {} }));
+    expect(facts.home).toBeNull();
   });
 });

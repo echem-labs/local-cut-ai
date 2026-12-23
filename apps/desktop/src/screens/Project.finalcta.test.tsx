@@ -12,6 +12,7 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import type { Board, Job, NodeState } from "../api/types";
+import { t } from "../i18n";
 import { useApp } from "../store";
 import { Project } from "./Project";
 
@@ -121,5 +122,22 @@ describe("the create-final-video button while work is in flight", () => {
     delete (legacy.spec as { quality?: string }).quality;
     mount("rendering", [legacy]);
     expect(cta()).toHaveTextContent(/^create final video$/i);
+  });
+});
+
+describe("telling us how it went", () => {
+  it("is offered once the final cut is there to download", () => {
+    mount("final", []);
+    expect(screen.getByRole("link", { name: t("report.tellUs") })).toHaveAttribute(
+      "href",
+      "https://github.com/echem-labs/local-cut-ai/discussions/categories/show-and-tell",
+    );
+  });
+
+  it("is not offered while the cut is still a draft", () => {
+    // Asked before there is anything to show, it is a prompt for its own
+    // sake, which is the nagging it is meant not to be.
+    mount("draft", []);
+    expect(screen.queryByRole("link", { name: t("report.tellUs") })).toBeNull();
   });
 });

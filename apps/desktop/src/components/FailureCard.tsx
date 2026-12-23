@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { modelThatFailed, nextResolutionScale, smallerModelFor } from "../lib/oom";
 import { useApp } from "../store";
 import { Alert } from "./Alert";
+import { ReportLink } from "./ReportProblem";
 import { Tip } from "./Tooltip";
 
 /**
@@ -34,7 +35,12 @@ export function FailureCard({ node }: { node: NodeState }) {
   // Ordinary failures (a backend that threw, an undecodable input) carry no
   // suggestions, so this is the common path.
   if (!failure || failure.suggestions.length === 0) {
-    return node.error ? <Alert message={node.error} /> : null;
+    return node.error ? (
+      <div className="node-failure">
+        <Alert message={node.error} />
+        <ReportLink context={{ kind: "node", node }} />
+      </div>
+    ) : null;
   }
 
   const smaller = smallerModelFor(
@@ -130,6 +136,7 @@ export function FailureCard({ node }: { node: NodeState }) {
         })}
       </div>
       {error && <Alert message={error} onDismiss={() => setError(null)} />}
+      <ReportLink context={{ kind: "node", node }} />
     </div>
   );
 }

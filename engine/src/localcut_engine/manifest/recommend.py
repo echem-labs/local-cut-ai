@@ -41,23 +41,36 @@ def _runs_on(model: ModelEntry, backend: str) -> bool:
     return backend in model.requirements.backends or "cpu" in model.requirements.backends
 
 
+# The share of a machine's memory the OS reports as its total. A model's
+# `ram_gb` is the size on the box ("a 16 GB machine"), but the probe measures
+# what the OS can use: firmware and an integrated GPU's share come off the
+# top first, so a 16 GB laptop reports about 15.6 and one with a large iGPU
+# carve-out about 14. At 0.85 that is still in, while the next size down
+# (12 GB under a 16 GB model, 24 under 32, 8 under 10) stays out.
+RAM_REPORTED_SHARE = 0.85
+
+
+def _ram_ok(model: ModelEntry, profile: HardwareProfile) -> bool:
+    return profile.ram_gb >= model.requirements.ram_gb * RAM_REPORTED_SHARE
+
+
+def _disk_ok(model: ModelEntry, profile: HardwareProfile) -> bool:
+    # Free disk is measured on LocalCut's data folder, where the app's own
+    # downloads land, and only those are held to it. A text.llm model lives
+    # in Ollama's store, which the app does not fill. The figure falls with
+    # every video model downloaded, so holding the script model to it would
+    # move Auto (auto_llm_model) off the model the user pulled, and the
+    # wizard's pick along with it.
+    return model.task not in DOWNLOADED_TASKS or profile.disk_free_gb >= model.requirements.disk_gb
+
+
 def _fits(model: ModelEntry, profile: HardwareProfile) -> bool:
     backend = profile.primary_gpu.backend if profile.primary_gpu else "none"
     vram = profile.primary_gpu.vram_gb if profile.primary_gpu else 0.0
     if not _runs_on(model, backend):
         return False
     return (
-        vram >= model.requirements.vram_gb
-        and profile.ram_gb >= model.requirements.ram_gb
-        # Free disk is measured on LocalCut's data folder, where the app's
-        # own downloads land, and only those are held to it. A text.llm
-        # model lives in Ollama's store, which the app does not fill. The
-        # figure falls with every video model downloaded, so holding the
-        # script model to it would move Auto (auto_llm_model) off the model
-        # the user pulled, and the wizard's pick along with it.
-        and (
-            model.task not in DOWNLOADED_TASKS or profile.disk_free_gb >= model.requirements.disk_gb
-        )
+        vram >= model.requirements.vram_gb and _ram_ok(model, profile) and _disk_ok(model, profile)
     )
 
 
@@ -68,7 +81,7 @@ def _why_nothing_fits(models: list[ModelEntry], profile: HardwareProfile) -> str
     in the app: the user can see their 24 GB card being recognised and still
     gets told to use the cloud. The two reasons are entirely different
     problems for them — an unsupported RUNTIME is nothing they can fix by
-    buying hardware, while short VRAM is."""
+    buying hardware, while short VRAM, memory or disk is."""
     if not models:
         return "no local model is published for this task yet — cloud recommended"
     backend = profile.primary_gpu.backend if profile.primary_gpu else "none"
@@ -90,6 +103,23 @@ def _why_nothing_fits(models: list[ModelEntry], profile: HardwareProfile) -> str
         if profile.primary_gpu is None:
             return f"needs {needed:g} GB VRAM and no GPU was detected — cloud recommended"
         return f"needs {needed:g} GB VRAM, this GPU has {vram:g} GB — cloud recommended"
+    # The card is big enough for something, so what stops it is memory or
+    # disk. Saying "fits this hardware" here sends the user to look at the
+    # GPU the same screen shows them is fine.
+    sized = [m for m in runnable if vram >= m.requirements.vram_gb]
+    if not any(_ram_ok(m, profile) for m in sized):
+        ram = min(m.requirements.ram_gb for m in sized)
+        return (
+            f"needs a {ram:g} GB RAM machine, this one has {profile.ram_gb:g} GB"
+            " — cloud recommended"
+        )
+    roomy = [m for m in sized if _ram_ok(m, profile)]
+    if not any(_disk_ok(m, profile) for m in roomy):
+        disk = min(m.requirements.disk_gb for m in roomy)
+        return (
+            f"needs {disk:g} GB of free disk, {profile.disk_free_gb:g} GB is free"
+            " — cloud recommended"
+        )
     return "no local model fits this hardware — cloud recommended"
 
 

@@ -1375,6 +1375,27 @@ describe("About → Support", () => {
   });
 });
 
+describe("Report a problem", () => {
+  it("hands the app's own window the computer's facts", async () => {
+    const { electron } = await loadMain({ devUrl: DEV_ORIGIN });
+    const facts = (await electron.invokeIpc("support:report-facts", senderStub(electron))) as {
+      platform: string;
+      home: string | null;
+    };
+    expect(facts.platform).toBe(process.platform);
+    expect(facts.home).toBe(os.homedir());
+  });
+
+  it("tells a frame that is not the app nothing", async () => {
+    // The home folder and the account name are personal. An injected frame
+    // has no report to redact them from.
+    const { electron } = await loadMain({ devUrl: DEV_ORIGIN });
+    expect(
+      await electron.invokeIpc("support:report-facts", trusted("https://evil.example/")),
+    ).toBeNull();
+  });
+});
+
 describe("About → the update check", () => {
   const LATEST = "https://api.github.com/repos/echem-labs/local-cut-ai/releases/latest";
   const RELEASE_PAGE = "https://github.com/echem-labs/local-cut-ai/releases/tag/v0.2.0";
