@@ -908,8 +908,10 @@ def measure_comfyui_linux(
     """Run lock-comfyui-linux.py into `scratch`: (the Linux assets, the
     runtimes, the locks by file name). `hold` keeps every package at the
     version the current locks have, which makes them again."""
-    out = scratch / "linux"
-    out.mkdir()
+    # `pin` measures the pinned release and then the new one in the same
+    # `scratch`. The lock script adds to the folder it is given, so a
+    # folder of its own per run keeps one run's locks out of the other's.
+    out = Path(tempfile.mkdtemp(prefix="linux-", dir=scratch))
     staged = out / "manifest.json"
     staged.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     command = [

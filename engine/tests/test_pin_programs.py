@@ -23,6 +23,7 @@ import copy
 import datetime
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -374,3 +375,44 @@ def test_a_link_written_with_a_leading_dot_slash_is_pinned_bare(monkeypatch):
     soname = next(kept for kept in linux["files"] if kept["path"].endswith("libcublas.so.13"))
     assert soname["link"] == "libcublas.so.13.1.1.3"
     parse_programs_manifest(json.dumps({"schema_version": 1, "programs": [entry]}))
+
+
+def test_the_pin_and_the_comfyui_it_moves_to_are_locked_apart(monkeypatch, tmp_path):
+    """`pin comfyui` measures the pinned release again and then the new one,
+    both in one scratch folder. lock-comfyui-linux.py adds its locks to the
+    folder it is given, so each run gets a folder of its own. Sharing one,
+    the second run could not start or would return a lock only the pinned
+    release had."""
+
+    def lock(command, check, env):
+        flags = dict(zip(command[2::2], command[3::2], strict=True))
+        version = flags["--comfyui"]
+        staged = Path(flags["--manifest"])
+        manifest = json.loads(staged.read_text(encoding="utf-8"))
+        manifest["programs"][0]["assets"] = [
+            {"platform": "linux-x64", "url": f"https://example.com/v{version}.tar.gz"}
+        ]
+        staged.write_text(json.dumps(manifest), encoding="utf-8")
+        locks = Path(flags["--locks"])
+        locks.mkdir(parents=True, exist_ok=True)
+        # The pinned release is the one held to the current locks.
+        for build in ("cpu", "xpu") if "--versions-from" in flags else ("cpu",):
+            (locks / f"pylock.comfyui-{build}.toml").write_bytes(version.encode())
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(pins.subprocess, "run", lock)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    tree = pins.Tree(tmp_path)
+    manifest = {"programs": [{"id": "comfyui", "version": "0.42.1", "assets": []}], "runtimes": []}
+    settings = {"python": "3.13.9", "python_release": "20261014", "torch": "2.9.1", "uv": "0.13.4"}
+
+    _, _, pinned = pins.measure_comfyui_linux(
+        tree, "0.42.1", manifest, settings, "uv", scratch, True
+    )
+    assets, _, moved = pins.measure_comfyui_linux(
+        tree, "0.49.0", manifest, settings, "uv", scratch, False
+    )
+    assert pinned == {"pylock.comfyui-cpu.toml": b"0.42.1", "pylock.comfyui-xpu.toml": b"0.42.1"}
+    assert moved == {"pylock.comfyui-cpu.toml": b"0.49.0"}
+    assert assets == [{"platform": "linux-x64", "url": "https://example.com/v0.49.0.tar.gz"}]
