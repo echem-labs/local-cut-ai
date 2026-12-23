@@ -2,10 +2,12 @@
 against GitHub's own answers.
 
 The fixtures in fixtures/github are GitHub API responses recorded on
-2026-10-21 and cut down to the fields the script reads (BtbN's to the
-releases since July and the assets a pin could take), so nothing here
-touches the network. A case the recording does not hold, such as two
-BtbN runs on one last day of a month, is made by changing a copy of it.
+2026-10-21 and cut down to the fields the script reads (FFmpeg-Builds' to
+the releases since July and the assets a pin could take), so nothing here
+touches the network. The FFmpeg download URLs name the repository
+FFmpeg-Builds/FFmpeg-Builds, as GitHub's answers do today. A case the
+recording does not hold, such as two FFmpeg-Builds runs on one last day
+of a month, is made by changing a copy of it.
 
 The rules are held to the pins of that day, cut down the same way, in
 fixtures/programs-manifest-2026-10-21.json. Every bump moves
@@ -84,9 +86,12 @@ def _utc(text: str) -> datetime.datetime:
 
 
 def test_ffmpeg_takes_the_last_build_of_a_month_that_has_ended():
-    """On 2026-10-21 BtbN had fourteen daily builds of October, all newer
-    than September's last. They go within weeks, so none of them is taken."""
-    release = pins.ffmpeg_release(_fixture("btbn-releases.json"), datetime.date(2026, 10, 21))
+    """On 2026-10-21 FFmpeg-Builds had fourteen daily builds of October, all
+    newer than September's last. They go within weeks, so none of them is
+    taken."""
+    release = pins.ffmpeg_release(
+        _fixture("ffmpeg-builds-releases.json"), datetime.date(2026, 10, 21)
+    )
     assert release is not None
     assert release.tag == "autobuild-2026-09-30-13-08"
 
@@ -94,15 +99,17 @@ def test_ffmpeg_takes_the_last_build_of_a_month_that_has_ended():
 def test_ffmpeg_takes_nothing_from_a_month_that_has_not_ended():
     """On the last day of a month a later run that day could still replace
     the build, so the month before is the newest that has ended."""
-    release = pins.ffmpeg_release(_fixture("btbn-releases.json"), datetime.date(2026, 9, 30))
+    release = pins.ffmpeg_release(
+        _fixture("ffmpeg-builds-releases.json"), datetime.date(2026, 9, 30)
+    )
     assert release is not None
     assert release.tag == "autobuild-2026-08-31-13-27"
 
 
 def test_ffmpeg_of_two_runs_on_the_last_day_takes_the_later():
-    """BtbN keeps the newest build of a month, so of two that day only the
-    later one survives."""
-    releases = _fixture("btbn-releases.json")
+    """FFmpeg-Builds keeps the newest build of a month, so of two that day
+    only the later one survives."""
+    releases = _fixture("ffmpeg-builds-releases.json")
     earlier = copy.deepcopy(_release(releases, "autobuild-2026-09-30-13-08"))
     later = copy.deepcopy(earlier)
     later["tag_name"] = "autobuild-2026-09-30-21-40"
@@ -116,7 +123,9 @@ def test_ffmpeg_takes_the_lgpl_build_of_the_newest_release_branch():
     """The September build carries the 8.1 and 9.0 branches, each as GPL
     and LGPL, static and shared, beside the master builds. The pin is the
     static LGPL build of 9.0 for both platforms."""
-    release = pins.ffmpeg_release(_fixture("btbn-releases.json"), datetime.date(2026, 10, 21))
+    release = pins.ffmpeg_release(
+        _fixture("ffmpeg-builds-releases.json"), datetime.date(2026, 10, 21)
+    )
     assert release is not None
     assert (release.version, release.describe) == ("9.0.2", "n9.0.2-17-g2a571b6068")
     assert {platform: asset["name"] for platform, asset in release.assets.items()} == {
@@ -127,7 +136,7 @@ def test_ffmpeg_takes_the_lgpl_build_of_the_newest_release_branch():
 
 
 def test_ffmpeg_passes_over_a_branch_built_for_one_platform_only():
-    releases = _fixture("btbn-releases.json")
+    releases = _fixture("ffmpeg-builds-releases.json")
     september = _release(releases, "autobuild-2026-09-30-13-08")
     september["assets"] = [
         a for a in september["assets"] if not a["name"].endswith("-linux64-lgpl-9.0.tar.xz")
@@ -137,7 +146,7 @@ def test_ffmpeg_passes_over_a_branch_built_for_one_platform_only():
 
 
 def test_a_later_month_end_build_moves_the_ffmpeg_pin():
-    releases = _fixture("btbn-releases.json")
+    releases = _fixture("ffmpeg-builds-releases.json")
     pin = _pin("ffmpeg")
     current = pins.ffmpeg_release(releases, datetime.date(2026, 10, 21))
     assert current is not None and not pins.is_newer("ffmpeg", current, pin)
@@ -227,6 +236,20 @@ def test_a_comfyui_release_missing_a_portable_build_is_passed_over():
     assert set(taken.assets) == set(pins.COMFYUI_PORTABLE)
 
 
+# -- where the pins come from ------------------------------------------------------------
+
+
+def test_every_pin_downloads_from_the_repository_its_releases_are_read_from():
+    """`pin` measures the pinned release again from the repository
+    REPOSITORIES names and refuses unless that comes out as the pin, URLs
+    included. A pin downloading from anywhere else stops every bump of its
+    program before it starts."""
+    for program in _live_manifest()["programs"]:
+        prefix = f"https://github.com/{pins.REPOSITORIES[program['id']]}/"
+        for asset in program["assets"]:
+            assert asset["url"].startswith(prefix), f"{asset['url']} is not under {prefix}"
+
+
 # -- what has been proposed already --------------------------------------------------------
 
 
@@ -268,7 +291,7 @@ def _github(refs: dict[str, list], pulls: dict[str, list]) -> httpx.Client:
     """A client whose GitHub answers from the fixtures: the releases and
     for each branch named, its refs and its pull requests."""
     releases = {
-        "/repos/BtbN/FFmpeg-Builds/releases": "btbn-releases.json",
+        "/repos/FFmpeg-Builds/FFmpeg-Builds/releases": "ffmpeg-builds-releases.json",
         "/repos/ollama/ollama/releases": "ollama-releases.json",
         "/repos/Comfy-Org/ComfyUI/releases": "comfyui-releases.json",
     }

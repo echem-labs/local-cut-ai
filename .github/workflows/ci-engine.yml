@@ -219,9 +219,9 @@ jobs:
       # That is a property of the runner, not of this code, and it should
       # never have been able to differ by platform.
       #
-      # This action serves BtbN's full builds on Linux and Windows. Pinned to
-      # a commit SHA rather than a tag: it is third-party, and a tag can be
-      # moved.
+      # This action serves FFmpeg-Builds' full builds on Linux and Windows.
+      # Pinned to a commit SHA rather than a tag: it is third-party, and a tag
+      # can be moved.
       - name: Install ffmpeg (full build, Linux and Windows)
         if: runner.os != 'macOS'
         uses: AnimMouse/setup-ffmpeg@0633f1f6ad34ac671f07224b3c89b00386f0c717 # v1.2.5

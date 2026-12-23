@@ -19,13 +19,13 @@ FROM python:3.14.1-slim
 # has to be verified — `ADD` on its own downloads whatever answers, and this
 # container is network-exposed and processes untrusted media.
 #
-# BtbN's autobuild-* releases are immutable, but BtbN deletes all of them
-# except the 14 newest and the last build of each of the 24 most recent
-# months. Pin the last build of a month that has ended, which BtbN keeps for
-# about two years. Any other build 404s about two weeks after it was
-# published. test_container_contract.py checks the tag's date. When the pin
-# does go, the build fails loudly here rather than silently installing
-# something else.
+# FFmpeg-Builds' autobuild-* releases are immutable, but FFmpeg-Builds
+# deletes all of them except the 14 newest and the last build of each of
+# the 24 most recent months. Pin the last build of a month that has ended,
+# which FFmpeg-Builds keeps for about two years. Any other build 404s
+# about two weeks after it was published. test_container_contract.py
+# checks the tag's date. When the pin does go, the build fails loudly here
+# rather than silently installing something else.
 #
 # Bump the tag, the filename and the checksum together. The checksum is in
 # the release's checksums.sha256, and `curl -fsSL <url> | sha256sum` should
@@ -39,7 +39,7 @@ FROM python:3.14.1-slim
 # off take that path, so the verification that has to hold is the one in
 # a RUN, which every builder executes. Both read the same ARG, so they
 # cannot drift apart.
-ARG FFMPEG_URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0.tar.xz
+ARG FFMPEG_URL=https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0.tar.xz
 ARG FFMPEG_SHA256=2d41cbea0ca1a15029b638330740f78d6f5aeb062355bf425433fc938705350a
 ADD --checksum=sha256:${FFMPEG_SHA256} ${FFMPEG_URL} /tmp/ffmpeg.tar.xz
 RUN echo "${FFMPEG_SHA256}  /tmp/ffmpeg.tar.xz" | sha256sum -c - \

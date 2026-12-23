@@ -16,9 +16,10 @@ import yaml
 DOCKERFILE = Path(__file__).resolve().parents[2] / "engine" / "Dockerfile"
 COMPOSE = Path(__file__).resolve().parents[2] / "deploy" / "docker-compose.yml"
 
-# The release a BtbN download URL names, e.g. autobuild-2026-09-30-13-08.
-_BTBN_RELEASE = re.compile(
-    r"https://github\.com/BtbN/FFmpeg-Builds/releases/download/"
+# The release an FFmpeg-Builds download URL names, e.g.
+# autobuild-2026-09-30-13-08.
+_AUTOBUILD_RELEASE = re.compile(
+    r"https://github\.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/"
     r"autobuild-(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})-\d{2}-\d{2}/"
 )
 
@@ -36,29 +37,29 @@ def test_the_ffmpeg_pin_is_a_digest():
 
 
 def test_the_ffmpeg_pin_is_a_month_end_build():
-    """BtbN deletes nearly every build it publishes. `util/prunetags.sh` in
-    BtbN/FFmpeg-Builds runs after each daily build, keeps the 14 newest
-    autobuild releases and the newest one of each of the last 24 months, and
-    deletes the rest along with their assets. A pin to any other build 404s
-    about two weeks after BtbN published it, and the image stops building
-    with nothing changed in this repository.
+    """FFmpeg-Builds deletes nearly every build it publishes.
+    `util/prunetags.sh` in FFmpeg-Builds/FFmpeg-Builds runs after each daily
+    build, keeps the 14 newest autobuild releases and the newest one of each
+    of the last 24 months, and deletes the rest along with their assets. A
+    pin to any other build 404s about two weeks after it was published, and
+    the image stops building with nothing changed in this repository.
 
     The last build of a month that has ended is the one kept for two years,
     so that is what the pin has to be. A tag dated the last day of its month
-    is that build unless BtbN ran twice that day. Then only the later run is
-    kept, and the date alone cannot tell the two apart.
+    is that build unless FFmpeg-Builds ran twice that day. Then only the
+    later run is kept, and the date alone cannot tell the two apart.
     """
     url = next(
         step.removeprefix("ARG FFMPEG_URL=")
         for step in _instructions(DOCKERFILE.read_text())
         if step.startswith("ARG FFMPEG_URL=")
     )
-    release = _BTBN_RELEASE.match(url)
-    assert release, f"FFMPEG_URL is not a BtbN autobuild release: {url}"
+    release = _AUTOBUILD_RELEASE.match(url)
+    assert release, f"FFMPEG_URL is not an FFmpeg-Builds autobuild release: {url}"
 
     year, month, day = (int(release[part]) for part in ("year", "month", "day"))
     assert day == calendar.monthrange(year, month)[1], (
-        f"FFMPEG_URL pins the build of {year}-{month:02d}-{day:02d}, which BtbN "
+        f"FFMPEG_URL pins the build of {year}-{month:02d}-{day:02d}, which FFmpeg-Builds "
         "deletes once 14 newer builds exist. Pin the last build of a month that has ended."
     )
 

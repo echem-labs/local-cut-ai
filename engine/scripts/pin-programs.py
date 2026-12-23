@@ -9,10 +9,10 @@
 that is newer than its pin in programs-manifest.json, by the rule each pin
 follows:
 
-- FFmpeg: BtbN/FFmpeg-Builds' newest month-end build whose month has ended,
-  and in it the LGPL build of FFmpeg's newest release branch for win64 and
-  linux64. BtbN deletes every other build within weeks and keeps the last
-  build of a month for two years.
+- FFmpeg: the LGPL build of FFmpeg's newest release branch for win64 and
+  linux64 in FFmpeg-Builds/FFmpeg-Builds' newest month-end build whose
+  month has ended. FFmpeg-Builds deletes every other build within weeks
+  and keeps the last build of a month for two years.
 - Ollama: the newest release that is not a prerelease.
 - ComfyUI: the newest release, with all four Windows portable builds, once
   it is three days old. 0.42.0 had a fix release three hours after it shipped.
@@ -21,8 +21,8 @@ follows:
 (`pins/<program>-<label>`) or pull request already exists out of `newer`.
 
 `pin <program>` measures that release (or the one `--version` names, for
-FFmpeg a BtbN release tag) and writes it: the program's entries in
-programs-manifest.json, the numbers docs/programs.md states for it, for
+FFmpeg an FFmpeg-Builds release tag) and writes it: the program's entries
+in programs-manifest.json, the numbers docs/programs.md states for it, for
 FFmpeg engine/Dockerfile's FFMPEG_URL and FFMPEG_SHA256 and for ComfyUI the
 Linux locks, made by lock-comfyui-linux.py with the Python and the PyTorch
 the locks have now. Before it measures the new release it measures the
@@ -86,7 +86,7 @@ from localcut_engine.programs.manifest import (  # noqa: E402
 
 PROGRAMS = ("ffmpeg", "ollama", "comfyui")
 REPOSITORIES = {
-    "ffmpeg": "BtbN/FFmpeg-Builds",
+    "ffmpeg": "FFmpeg-Builds/FFmpeg-Builds",
     "ollama": "ollama/ollama",
     "comfyui": "Comfy-Org/ComfyUI",
 }
@@ -194,9 +194,10 @@ def _autobuild(tag: str) -> tuple[datetime.date, int, int] | None:
 
 
 def ffmpeg_month_ends(releases: list[dict], today: datetime.date) -> list[dict]:
-    """The releases BtbN keeps for two years: the last build of each month
-    that has ended. A build dated the last day of its month is that build,
-    and of two runs that day only the later one is kept. Newest first."""
+    """The releases FFmpeg-Builds keeps for two years: the last build of
+    each month that has ended. A build dated the last day of its month is
+    that build, and of two runs that day only the later one is kept.
+    Newest first."""
     last_of_day: dict[datetime.date, tuple[tuple[int, int], dict]] = {}
     for release in releases:
         if not _stable(release):
@@ -214,9 +215,9 @@ def ffmpeg_month_ends(releases: list[dict], today: datetime.date) -> list[dict]:
 
 
 def ffmpeg_in(release: dict) -> Release | None:
-    """The LGPL build of FFmpeg's newest release branch in one BtbN release,
-    for both platforms, or None when the release has no branch built for
-    both."""
+    """The LGPL build of FFmpeg's newest release branch in one FFmpeg-Builds
+    release, for both platforms, or None when the release has no branch
+    built for both."""
     branches: dict[tuple[int, ...], dict[str, tuple[re.Match, dict]]] = {}
     for asset in release.get("assets", []):
         found = _FFMPEG_LGPL.fullmatch(asset.get("name", ""))
@@ -372,7 +373,7 @@ def _api(client: httpx.Client, path: str, **params) -> object:
 
 def releases_of(client: httpx.Client, program: str) -> list[dict]:
     """The newest hundred releases: every release a pin could take is in
-    them. BtbN keeps under forty."""
+    them. FFmpeg-Builds keeps under forty."""
     found = _api(client, f"/repos/{REPOSITORIES[program]}/releases", per_page=100)
     assert isinstance(found, list)
     return found
@@ -408,8 +409,8 @@ def upstream(
 
 
 def release_named(client: httpx.Client, program: str, name: str) -> Release:
-    """The release `pin --version` names: a BtbN tag for FFmpeg, a version
-    or its tag for the others."""
+    """The release `pin --version` names: an FFmpeg-Builds tag for FFmpeg,
+    a version or its tag for the others."""
     tag = name if program == "ffmpeg" or name.startswith("v") else f"v{name}"
     release = release_by_tag(client, program, tag)
     if program == "ffmpeg":
@@ -1371,12 +1372,12 @@ def summarize(
     old_version, new_version = old_entry["version"], new_entry["version"]
     title = f"Pin {name} {new_version}"
     if program == "ffmpeg":
-        title += f" from BtbN's {release.tag}"
+        title += f" from FFmpeg-Builds' {release.tag}"
     paragraphs = []
     checks = []
     if program == "ffmpeg":
         old_tag = pinned_release(program, old_entry)
-        newest = "BtbN's newest month-end build" if by_rule else "that build of BtbN's"
+        newest = "FFmpeg-Builds' newest month-end build" if by_rule else "that FFmpeg-Builds build"
         lead = (
             f"Moves LocalCut's own FFmpeg from {old_version} ({old_tag}) to {new_version} "
             f"({release.tag}), the LGPL build of the newest FFmpeg release branch in {newest} "
@@ -1800,7 +1801,7 @@ def main(argv: list[str] | None = None) -> int:
     which = pin.add_mutually_exclusive_group()
     which.add_argument(
         "--version",
-        help="the release to pin: a version or its tag, for FFmpeg a BtbN autobuild tag "
+        help="the release to pin: a version or its tag, for FFmpeg an FFmpeg-Builds autobuild tag "
         "(default: the one `check` reports)",
     )
     which.add_argument(

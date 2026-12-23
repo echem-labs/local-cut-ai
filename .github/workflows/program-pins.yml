@@ -35,7 +35,7 @@ on:
         options: [all, ffmpeg, ollama, comfyui]
         default: all
       version:
-        description: "Pin this release of it (a version, or for FFmpeg a BtbN autobuild tag), whatever the rules would take"
+        description: "Pin this release of it (a version, or for FFmpeg an FFmpeg-Builds autobuild tag), whatever the rules would take"
         type: string
         default: ""
   pull_request:
