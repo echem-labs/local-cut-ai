@@ -20,7 +20,12 @@ def _manifest() -> ModelManifest:
 
 
 def _profile(
-    *, vendor: str | None = "nvidia", backend: str = "cuda", vram: float = 24.0
+    *,
+    vendor: str | None = "nvidia",
+    backend: str = "cuda",
+    vram: float = 24.0,
+    ram: float = 64.0,
+    disk: float = 500.0,
 ) -> HardwareProfile:
     gpu = (
         GPU(vendor=vendor, name=f"test {vendor}", vram_gb=vram, backend=backend) if vendor else None
@@ -28,8 +33,8 @@ def _profile(
     return HardwareProfile(
         os="linux",
         arch="x86_64",
-        ram_gb=64.0,
-        disk_free_gb=500.0,
+        ram_gb=ram,
+        disk_free_gb=disk,
         gpus=[gpu] if gpu else [],
         primary_gpu=gpu,
         tier=Tier.C if vram >= 24 else Tier.A,
@@ -182,3 +187,50 @@ def test_the_download_task_set_matches_what_readiness_offers_to_download():
 
     flattened = {task for tasks in _DOWNLOAD_TASKS.values() for task in tasks}
     assert flattened == set(DOWNLOADED_TASKS)
+
+
+# -- memory is measured, the requirement is the size on the box ---------------
+
+
+def test_a_16_gb_laptop_gets_the_models_written_for_16_gb():
+    """The manifest's `ram_gb` is the machine size a model needs, the figure
+    printed on the box. The probe measures what the OS can use, which is
+    less: firmware and an integrated GPU's share come off the top, and a
+    16 GB laptop reports about 15.6. Compared as equals, the most common
+    laptop there is was offered no picture, clip or music model at all."""
+    laptop = _slate(_profile(vram=8.0, ram=15.6))
+    box_figure = _slate(_profile(vram=8.0, ram=16.0))
+
+    for task in ("image.gen", "video.i2v", "music.gen"):
+        assert laptop[task][0] is not None, f"{task}: {laptop[task][1]}"
+        assert laptop[task][0] == box_figure[task][0]
+
+
+def test_a_machine_one_size_down_is_still_told_no():
+    """The allowance covers what the OS keeps back, not a smaller machine: a
+    12 GB laptop (11.6 usable) must not be offered a 16 GB model."""
+    sixteen = {m.id for m in _manifest().models if m.requirements.ram_gb == 16}
+    slate = _slate(_profile(vram=24.0, ram=11.6))
+
+    offered = {model for model, _ in slate.values() if model in sixteen}
+    assert offered == set(), f"16 GB models offered to a 12 GB machine: {offered}"
+
+
+def test_short_memory_is_named_as_the_blocker():
+    """A card big enough with too little system memory got "no local model
+    fits this hardware", which points the user at the GPU they can see is
+    fine."""
+    model, reason = _slate(_profile(vram=24.0, ram=7.6))["video.i2v"]
+
+    assert model is None
+    assert "RAM" in reason
+    assert "7.6 GB" in reason
+    assert "VRAM" not in reason
+
+
+def test_a_full_disk_is_named_as_the_blocker():
+    model, reason = _slate(_profile(vram=24.0, disk=0.5))["video.i2v"]
+
+    assert model is None
+    assert "disk" in reason
+    assert "0.5 GB" in reason

@@ -19,7 +19,101 @@
  * No Zip64, no encryption, no directory entries: a handful of small text
  * files, well under every 32-bit bound in the format.
  */
+import { readFileSync } from "node:fs";
+import os from "node:os";
 import { crc32, deflateRawSync } from "node:zlib";
+
+import type { ShellFacts } from "../src/api/types";
+
+/** Where `shellFacts` reads from. A parameter so the fallbacks can be
+ * exercised under plain Node, which has no `getSystemVersion` and whose
+ * `os.userInfo` only throws on a machine set up to make it. */
+export interface FactSources {
+  platform: string;
+  arch: string;
+  /** Electron's, which names the OS release rather than the kernel on
+   * macOS and Windows. Absent outside Electron. */
+  systemVersion?: () => string;
+  release: () => string;
+  homedir: () => string;
+  username: () => string;
+  /** `/etc/os-release`, read on Linux only. The kernel release says nothing
+   * about the distribution, which is what an AppImage problem usually
+   * depends on. */
+  osRelease: () => string;
+  env: Record<string, string | undefined>;
+}
+
+const processSources = (): FactSources => {
+  const electronProcess = process as typeof process & { getSystemVersion?: () => string };
+  return {
+    platform: process.platform,
+    arch: process.arch,
+    systemVersion: electronProcess.getSystemVersion?.bind(process),
+    release: os.release,
+    homedir: os.homedir,
+    username: () => os.userInfo().username,
+    osRelease: () => readFileSync("/etc/os-release", "utf8"),
+    env: process.env,
+  };
+};
+
+/**
+ * The computer's own facts for a problem report: the OS and its version and
+ * the processor family. Also the home folder and account name, which the
+ * renderer strips out of every path before the user sees the report.
+ *
+ * Each read that can fail falls back rather than throwing. `os.userInfo`
+ * throws on an account with no passwd entry (a container, some directory
+ * services). A report that will not open over that is worse than one that
+ * redacts by the environment's idea of the name instead.
+ */
+export function shellFacts(sources: FactSources = processSources()): ShellFacts {
+  let version = "";
+  try {
+    version = sources.systemVersion?.() ?? "";
+  } catch {
+    version = "";
+  }
+  if (!version) {
+    try {
+      version = sources.release();
+    } catch {
+      version = "";
+    }
+  }
+  let user: string | null = null;
+  try {
+    user = sources.username() || null;
+  } catch {
+    user = null;
+  }
+  user ??= sources.env.USERNAME || sources.env.USER || null;
+  let home: string | null = null;
+  try {
+    home = sources.homedir() || null;
+  } catch {
+    home = null;
+  }
+  home ??= sources.env.USERPROFILE || sources.env.HOME || null;
+  let distro: string | null = null;
+  if (sources.platform === "linux") {
+    try {
+      distro = prettyName(sources.osRelease());
+    } catch {
+      distro = null;
+    }
+  }
+  return { platform: sources.platform, version, arch: sources.arch, distro, home, user };
+}
+
+/** PRETTY_NAME out of an os-release file: shell-style assignments, the value
+ * optionally quoted. */
+function prettyName(text: string): string | null {
+  const raw = /^PRETTY_NAME=(.*)$/m.exec(text)?.[1]?.trim();
+  if (!raw) return null;
+  return raw.replace(/^(["'])(.*)\1$/, "$2").trim() || null;
+}
 
 export interface ZipEntry {
   /** Forward-slashed path inside the archive. */

@@ -1,0 +1,13 @@
+# Blank issues stay on. The problem form is the only template. README and
+# CONTRIBUTING send feature requests to issues too. With blank issues off a
+# feature request would have to be squeezed into a form that asks what
+# failed.
+# The chooser still lists the form first, so a report starts from it.
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/echem-labs/local-cut-ai/discussions/categories/q-a
+    about: Setup help and how-to questions. Answers there stay findable for the next person.
+  - name: LocalCut AI Discord
+    url: https://discord.gg/S9D622xMqr
+    about: Stuck on setup, or want to show what you made? Come and chat.

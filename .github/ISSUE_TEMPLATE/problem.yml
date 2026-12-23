@@ -1,0 +1,46 @@
+# The desktop app opens this form with its fields filled in, by id, through
+# query parameters (apps/desktop/src/lib/report.ts, ISSUE_FIELDS). Only input
+# and textarea fields can be filled that way. Renaming an id here, or adding a
+# field the app does not know, fails report.contract.test.ts in the desktop
+# suite.
+name: Report a problem
+description: Something in LocalCut AI went wrong. Help > Report a problem in the app fills most of this in for you.
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way to fill this in is from the app: **Help > Report a problem** in the left rail, or **Report this problem** next to the error you saw. It adds your versions and hardware with your home folder and user name taken out. You see all of it before your browser opens.
+
+        For setup questions, [Q&A](https://github.com/echem-labs/local-cut-ai/discussions/categories/q-a) and the [Discord](https://discord.gg/S9D622xMqr) usually get you an answer sooner.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What were you doing?
+      description: What you clicked, what you expected to happen and what happened instead.
+      placeholder: I pressed Create final video and the export stopped at the last scene.
+    validations:
+      required: true
+  - type: input
+    id: what-failed
+    attributes:
+      label: What failed
+      description: The app fills this in when you report from an error. Otherwise name the step, for example "Setting up ComfyUI" or "A scene's video".
+  - type: textarea
+    id: error-text
+    attributes:
+      label: Error text
+      description: The message the app showed, or the last lines of the log. Settings > About > Open logs folder has the whole log.
+      render: text
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: The app version, your operating system, GPU, RAM and which FFmpeg, Ollama and ComfyUI you use. In the app, Settings > About > Copy diagnostics gives you most of it.
+      placeholder: |
+        - App: 0.1.0
+        - OS: Windows 11 (10.0.26100), x64
+        - GPU: NVIDIA GeForce RTX 3060, 12 GB
+    validations:
+      required: true

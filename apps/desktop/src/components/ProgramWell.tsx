@@ -46,6 +46,7 @@ import { useApp } from "../store";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { formatSize } from "./ModelLibrary";
 import { GapRows } from "./Readiness";
+import { ReportLink } from "./ReportProblem";
 import { Tip } from "./Tooltip";
 
 /** Where NVIDIA's drivers are, for a card whose driver is older than a
@@ -680,33 +681,34 @@ export function ProgramWell({
               })}
             </p>
           )}
-          {(otherBuild || offer?.kind === "retry") && (
-            <div className="pw-fix">
-              {otherBuild && (
-                <Tip
-                  label={t(
-                    otherBuild.build === "cpu" ? "programs.build.cpuTip" : "programs.build.olderTip",
-                  )}
-                  hint={t(
-                    otherBuild.build === "cpu"
-                      ? "programs.build.cpuTipHint"
-                      : "programs.build.olderTipHint",
-                    { size: formatSize(otherBuild.download_bytes) },
-                  )}
+          {/* Whenever a setup failed. The report sits after the ways to fix
+              it, which stay the ones to try first. */}
+          <div className="pw-fix">
+            {otherBuild && (
+              <Tip
+                label={t(
+                  otherBuild.build === "cpu" ? "programs.build.cpuTip" : "programs.build.olderTip",
+                )}
+                hint={t(
+                  otherBuild.build === "cpu"
+                    ? "programs.build.cpuTipHint"
+                    : "programs.build.olderTipHint",
+                  { size: formatSize(otherBuild.download_bytes) },
+                )}
+              >
+                <button
+                  className="btn-outline sm"
+                  disabled={busy}
+                  onClick={() => void act(() => setupProgram(program.id, otherBuild.build))}
                 >
-                  <button
-                    className="btn-outline sm"
-                    disabled={busy}
-                    onClick={() => void act(() => setupProgram(program.id, otherBuild.build))}
-                  >
-                    {t(`programs.builds.${otherBuild.build}` as MessageKey)}{" "}
-                    <span className="readout">{formatSize(otherBuild.download_bytes)}</span>
-                  </button>
-                </Tip>
-              )}
-              {offer?.kind === "retry" && setupButton("retry")}
-            </div>
-          )}
+                  {t(`programs.builds.${otherBuild.build}` as MessageKey)}{" "}
+                  <span className="readout">{formatSize(otherBuild.download_bytes)}</span>
+                </button>
+              </Tip>
+            )}
+            {offer?.kind === "retry" && setupButton("retry")}
+            <ReportLink context={{ kind: "program", program }} />
+          </div>
         </>
       )}
       {lines.length > 0 && !queuedBehind && (

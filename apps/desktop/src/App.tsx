@@ -16,6 +16,7 @@ import { BrandMark } from "./components/BrandMark";
 import { HelpMenu } from "./components/Help";
 import { Palette } from "./components/Palette";
 import { QueueTray } from "./components/QueueTray";
+import { ReportHost, ReportLink } from "./components/ReportProblem";
 import { DropTarget } from "./components/DropTarget";
 import { EngineCrashBanner } from "./components/EngineCrashBanner";
 import { useDoneNotice } from "./lib/useDoneNotice";
@@ -418,7 +419,12 @@ export default function App() {
           {engineCrash ? (
             <EngineCrashBanner />
           ) : (
-            engineError && <div className="banner error">{engineError}</div>
+            engineError && (
+              <div className="banner error engine-error">
+                <span>{engineError}</span>
+                <ReportLink context={{ kind: "engine", error: engineError }} />
+              </div>
+            )
           )}
           <TemplateNotice />
         </div>
@@ -437,6 +443,9 @@ export default function App() {
       )}
       <QueueTray />
       <Palette />
+      {/* One host for every "Report a problem" entry point, for the reason
+          the naming dialog above has one. */}
+      <ReportHost />
     </div>
   );
 }

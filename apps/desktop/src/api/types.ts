@@ -209,6 +209,30 @@ export interface EngineCrash {
 }
 
 /**
+ * What the shell knows about the computer the app runs on, for a problem
+ * report.
+ *
+ * Shared for the reason `EngineCrash` is. The engine's `/system` names only
+ * the operating system's family, which on a paired engine is the other
+ * machine's. The version a user is running and the folder their own paths
+ * start with are facts only the shell can read. `home` and `user` are there
+ * to be taken OUT of a report, never put into one.
+ */
+export interface ShellFacts {
+  /** `process.platform`: "win32", "darwin", "linux". */
+  platform: string;
+  /** The operating system's own version ("10.0.26100", "15.2"); the kernel
+   * release on Linux. */
+  version: string;
+  /** `process.arch`: "x64", "arm64". */
+  arch: string;
+  /** Linux only: the distribution's own name ("Ubuntu 26.04 LTS"). */
+  distro: string | null;
+  home: string | null;
+  user: string | null;
+}
+
+/**
  * What one update check found, as the shell reports it to About.
  *
  * Here for the reason `EngineCrash` is: the shell fills it in and the

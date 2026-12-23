@@ -65,6 +65,11 @@ contextBridge.exposeInMainWorld("localcut", {
     programLogs?: Record<string, string>;
   }) =>
     ipcRenderer.invoke("support:export-bundle", report),
+  // The OS version, plus the home folder and account name a problem report
+  // strips out of its paths. A call rather than data on this object: the
+  // answer is personal. A value sitting on the bridge would be readable by
+  // every script in the page whether a report was ever opened or not.
+  getReportFacts: () => ipcRenderer.invoke("support:report-facts"),
   checkForUpdates: () => ipcRenderer.invoke("update:check"),
   // Whether the shell has a release feed at all. Data, not a call: About
   // needs the answer to decide whether to render the button, and a pane
