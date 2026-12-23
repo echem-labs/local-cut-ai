@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "customManagers:githubActionsVersions"],
+  "extends": ["config:recommended", "customManagers:githubActionsVersions", ":gitSignOff"],
+  "gitAuthor": "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>",
   "schedule": ["before 6am on monday"],
   "packageRules": [
     {
