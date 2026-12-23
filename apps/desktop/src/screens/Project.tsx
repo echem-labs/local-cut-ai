@@ -21,7 +21,7 @@ import { ToolSession } from "../components/ToolSession";
 import { PromotedFrom } from "../components/Provenance";
 import { PublishKit } from "../components/PublishKit";
 import { ReadinessBanner, useReadinessGuard } from "../components/Readiness";
-import { ReportLink } from "../components/ReportProblem";
+import { ReportLink, TellUsLink } from "../components/ReportProblem";
 import { Tip } from "../components/Tooltip";
 import { Workspace } from "../components/Workspace";
 import { Elapsed, Spinner, useElapsed } from "../components/Working";
@@ -827,6 +827,10 @@ export function Project() {
         <div className="board-title">
           <h1 title={currentProject.title}>{currentProject.title}</h1>
           <PromotedFrom project={currentProject} />
+          {/* Once there is a final cut to download and only then, the
+              moment someone has something to show. A link under the
+              title rather than anything that appears on its own. */}
+          {exported && <TellUsLink className="board-tell-us" side="right" />}
         </div>
         {/* Everything that is not the title, as one item.
 

@@ -12,6 +12,7 @@ import {
   type ReportField,
   type ReportSnapshot,
   reportText,
+  SHOW_AND_TELL_URL,
 } from "../lib/report";
 import { useApp } from "../store";
 import { Modal } from "./Modal";
@@ -254,6 +255,31 @@ export function ReportLink({ context }: { context: ReportContext }) {
         <MessageSquareWarning size={12} strokeWidth={1.8} aria-hidden="true" />
         {t("report.reportThis")}
       </button>
+    </Tip>
+  );
+}
+
+/** "Tell us how it went": a plain link to Show and tell. Nothing pops up and
+ * nothing asks twice; it is there for whoever wants it. */
+export function TellUsLink({
+  className = "",
+  side = "top",
+}: {
+  className?: string;
+  /** Where the bubble goes. A top bubble is centred on the link, so one at
+   * the window's left edge needs "right" or half of it is drawn off screen. */
+  side?: "top" | "bottom" | "right";
+}) {
+  return (
+    <Tip label={t("report.tellUs")} hint={t("report.tellUsHint")} side={side}>
+      <a
+        className={`tell-us${className ? ` ${className}` : ""}`}
+        href={SHOW_AND_TELL_URL}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {t("report.tellUs")}
+      </a>
     </Tip>
   );
 }

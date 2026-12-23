@@ -8,7 +8,7 @@ import { useApp } from "../store";
 import { Alert } from "./Alert";
 import { BrandMark } from "./BrandMark";
 import { OPEN_SHORTCUTS_EVENT } from "./Help";
-import { openReport } from "./ReportProblem";
+import { openReport, TellUsLink } from "./ReportProblem";
 import { SpecChips } from "./SpecChips";
 import { Tip } from "./Tooltip";
 
@@ -127,6 +127,7 @@ export function AboutPane({ onShowLicenses }: { onShowLicenses: () => void }) {
         <a href={LINKS.issues} target="_blank" rel="noreferrer">
           {t("settings.about.linkIssues")}
         </a>
+        <TellUsLink />
         <Tip label={t("settings.about.licenses")} hint={t("settings.about.licensesTipHint")}>
           <button className="link" onClick={onShowLicenses}>
             {t("settings.about.licenses")}

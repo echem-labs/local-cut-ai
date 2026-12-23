@@ -375,6 +375,14 @@ describe("support", () => {
     window.removeEventListener("localcut:report-problem", opened);
   });
 
+  it("links to Show and tell and asks nothing more than that", async () => {
+    await mount();
+    expect(screen.getByRole("link", { name: t("report.tellUs") })).toHaveAttribute(
+      "href",
+      "https://github.com/echem-labs/local-cut-ai/discussions/categories/show-and-tell",
+    );
+  });
+
   it("hands the licenses modal back to Settings, which owns it", async () => {
     await mount();
     fireEvent.click(screen.getByText(t("settings.about.licenses")));

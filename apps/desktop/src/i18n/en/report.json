@@ -107,5 +107,7 @@
     "path": "found on PATH",
     "default": "at its usual address",
     "managed": "LocalCut's copy"
-  }
+  },
+  "tellUs": "Tell us how it went",
+  "tellUsHint": "Show what you made, or say what got in the way, on the Show and tell board"
 }

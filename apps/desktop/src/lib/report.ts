@@ -34,6 +34,7 @@ export const REPO_URL = __HOMEPAGE__;
 export const ISSUE_TEMPLATE = "problem.yml";
 export const DISCORD_URL = "https://discord.gg/S9D622xMqr";
 export const QA_URL = `${REPO_URL}/discussions/categories/q-a`;
+export const SHOW_AND_TELL_URL = `${REPO_URL}/discussions/categories/show-and-tell`;
 
 /** The issue form's field ids, by the draft field each one carries. */
 export const ISSUE_FIELDS = {
