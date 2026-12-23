@@ -1,10 +1,18 @@
-import { BookOpen, HelpCircle, Keyboard, Search, SearchX } from "lucide-react";
+import {
+  BookOpen,
+  HelpCircle,
+  Keyboard,
+  MessageSquareWarning,
+  Search,
+  SearchX,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { m, t } from "../i18n";
 import { shortcutLabel } from "../lib/platform";
 import { useOutsideClick } from "../lib/useOutsideClick";
 import { useMenuFit } from "../lib/useMenuFit";
 import { Modal } from "./Modal";
+import { openReport } from "./ReportProblem";
 import { Tip } from "./Tooltip";
 
 type Panel = "shortcuts" | "glossary" | null;
@@ -228,6 +236,20 @@ export function HelpMenu({ compact = false }: { compact?: boolean }) {
               <BookOpen size={13} strokeWidth={1.8} />
               {t("help.menu.glossary")}
               <small>{t("help.menu.glossaryHint")}</small>
+            </button>
+            {/* Here because this menu is in the rail on every screen,
+                first run included. The packaged app has no menu bar for
+                a Help > Report entry to live in. */}
+            <button
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                openReport();
+              }}
+            >
+              <MessageSquareWarning size={13} strokeWidth={1.8} />
+              {t("help.menu.report")}
+              <small>{t("help.menu.reportHint")}</small>
             </button>
           </div>
         )}

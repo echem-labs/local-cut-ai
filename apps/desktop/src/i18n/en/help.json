@@ -128,11 +128,13 @@
   },
   "menu": {
     "help": "Help",
-    "title": "Shortcuts & glossary",
+    "title": "Shortcuts, glossary and problem reports",
     "shortcuts": "Keyboard shortcuts",
     "shortcutsKey": "?",
     "glossary": "Glossary",
-    "glossaryHint": "what's a scene?"
+    "glossaryHint": "what's a scene?",
+    "report": "Report a problem",
+    "reportHint": "you check it first"
   },
   "modal": {
     "shortcutsTitle": "Keyboard shortcuts",

@@ -46,6 +46,7 @@ import type {
   ProgramsReport,
   Project,
   ReadinessRow,
+  ShellFacts,
   StorageInfo,
   StoryGraph,
   SystemInfo,
@@ -145,6 +146,10 @@ declare global {
         programLogs?: Record<string, string>;
       }) => Promise<{ path: string | null; error: string | null }>;
       checkForUpdates: () => Promise<UpdateCheckResult>;
+      /** Report a problem: the OS version, plus the home folder and account
+       * name the report strips out of its paths. Optional; null for a
+       * refused sender. The dialog then redacts by pattern alone. */
+      getReportFacts?: () => Promise<ShellFacts | null>;
       /** False when the shell has no release feed (see resolveUpdateFeed in
        * electron/updates.ts). About then hides the check rather than
        * offering one that can only ever fail. */

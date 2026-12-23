@@ -10,17 +10,24 @@ name: CI (desktop)
 # mark against the same file. A commit touching only the SVG is exactly what
 # they exist to catch, and without this it is the one commit that runs
 # neither.
+#
+# `.github/ISSUE_TEMPLATE/**` is there for the same reason:
+# report.contract.test.ts holds the problem form's field ids against the ones
+# the app's "Report a problem" link fills. A commit renaming a field in the
+# form alone would otherwise skip it.
 on:
   push:
     branches: [main]
     paths:
       - "apps/desktop/**"
       - "branding/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - ".github/workflows/ci-desktop.yml"
   pull_request:
     paths:
       - "apps/desktop/**"
       - "branding/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - ".github/workflows/ci-desktop.yml"
 
 # A new push to a PR makes the previous run's result irrelevant — cancel it.

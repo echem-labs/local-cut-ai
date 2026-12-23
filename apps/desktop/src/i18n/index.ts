@@ -36,6 +36,7 @@ import drop from "./en/drop.json";
 import failure from "./en/failure.json";
 import publish from "./en/publish.json";
 import voices from "./en/voices.json";
+import report from "./en/report.json";
 
 /** LocalCut AI internationalization.
  *
@@ -90,6 +91,7 @@ const en = {
   readiness,
   programs,
   voices,
+  report,
 };
 
 export type Catalog = typeof en;

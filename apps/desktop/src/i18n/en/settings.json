@@ -293,7 +293,7 @@
     "privacyOllama": "LocalCut's own Ollama runs with Ollama's cloud features off. An Ollama of your own keeps its own settings. A cloud model you pick in it runs on Ollama's servers.",
     "linkWebsite": "Website",
     "linkDocs": "Documentation",
-    "linkIssues": "Report an issue",
+    "linkIssues": "Known issues",
     "fine": "© {year} Muhammad Hanzla Mateen · LocalCut AI is Apache-2.0 · Built on open models — each one's license is shown where you download it.",
     "machineLoading": "Reading this machine…",
     "whatsNew": "What's new in {version} →",

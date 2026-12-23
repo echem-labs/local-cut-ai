@@ -5879,6 +5879,7 @@ a.icon-btn-sm {
 .pw-fix {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   margin: 10px 0 2px 44px;
 }
@@ -8083,6 +8084,7 @@ a.icon-btn-sm {
 .engine-crash-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
@@ -9556,4 +9558,93 @@ a.icon-btn-sm {
 .voice-every input {
   width: auto;
   min-height: 0;
+}
+
+/* ---------- report a problem ----------
+   The entry point beside a failure is a link-styled button, quieter than
+   the ways to fix the failure next to it: secondary ink, small, the accent
+   only on hover. The dialog is the ordinary field recipe; its two code-ish
+   fields are set in mono, the way the About version line is, because they
+   are what a maintainer reads character by character. */
+button.link.report-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+button.link.report-link:hover {
+  color: var(--accent);
+}
+
+/* A plain failure in the inspector: the notice, then the link under it. */
+.node-failure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.failure-card > .tip-wrap {
+  margin-top: var(--space-3);
+}
+
+/* The banners that carry the link put it at the end of their sentence's
+   line, or under it when the sentence takes the width. */
+.banner.engine-error,
+.banner.tool-error,
+.banner.script-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.banner.engine-error > span,
+.banner.tool-error > span {
+  flex: 1 1 24ch;
+  min-width: 0;
+}
+
+.report-dialog .report-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.report-dialog .report-shortened,
+.report-dialog .report-discord {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.report-dialog .report-discord a {
+  color: var(--accent);
+}
+
+.modal-foot a.btn-primary {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* "Tell us how it went": a link and nothing more. Tertiary until hovered,
+   so it is there for whoever looks and asks nothing of anyone else. */
+a.tell-us {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-decoration: none;
+}
+
+a.tell-us:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.about-links a.tell-us {
+  color: var(--accent);
+}
+
+.board-title > .tip-wrap {
+  align-self: flex-start;
 }

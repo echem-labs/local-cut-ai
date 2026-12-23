@@ -26,7 +26,7 @@ import {
 import { installLogSink, readLogFiles } from "./logfile";
 import { parsePairingCode, type RemotePairing, RemoteEngineStore } from "./remote";
 import { capturePinnedCert, engineRequest } from "./request";
-import { bundleEntries, programLogEntries, zipEntries } from "./support";
+import { bundleEntries, programLogEntries, shellFacts, zipEntries } from "./support";
 import { readAnswer, readHomepage, resolveUpdateFeed, UPDATE_CHECK_SWITCH } from "./updates";
 
 // Dev-only: the test rig points userData at a temp dir so a run starts from
@@ -965,6 +965,15 @@ ipcMain.handle("support:export-bundle", async (event, report: unknown) => {
     return { path: null, error: error instanceof Error ? error.message : String(error) };
   }
 });
+
+/* ------------------------------------------------ Report a problem -- */
+
+// The computer's facts for a problem report. Gated like the errands above:
+// nothing here is a secret, but the home folder and the account name are
+// personal. A frame that is not the app has no reason to read either.
+// Null rather than a refusal object, because the renderer treats an absent
+// answer the same way as an old preload that has no such channel.
+ipcMain.handle("support:report-facts", (event) => (trustedSender(event) ? shellFacts() : null));
 
 /* --------------------------------------------------- About → Updates -- */
 
