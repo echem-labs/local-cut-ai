@@ -209,21 +209,34 @@ jobs:
           enable-cache: true
           cache-dependency-glob: engine/uv.lock
 
-      # ONE ffmpeg source for every OS.
+      # A FULL ffmpeg build on every OS.
       #
       # Installing per-platform (apt / brew / choco) gave three builds with
-      # three different feature sets, and Homebrew's ffmpeg formula carries
+      # three different feature sets, and Homebrew's plain ffmpeg formula carries
       # no libass, freetype, harfbuzz or fontconfig at all — so macOS had
       # neither `drawtext` nor a working `ass` filter, and burned-in captions
       # and on-screen titles failed there while passing everywhere else.
       # That is a property of the runner, not of this code, and it should
       # never have been able to differ by platform.
       #
-      # This action serves BtbN builds on Linux/Windows and OSXExperts on
-      # macOS arm64 — all full builds. Pinned to a commit SHA rather than a
-      # tag: it is third-party, and a tag can be moved.
-      - name: Install ffmpeg (identical build on every OS)
+      # This action serves BtbN's full builds on Linux and Windows. Pinned to
+      # a commit SHA rather than a tag: it is third-party, and a tag can be
+      # moved.
+      - name: Install ffmpeg (full build, Linux and Windows)
+        if: runner.os != 'macOS'
         uses: AnimMouse/setup-ffmpeg@0633f1f6ad34ac671f07224b3c89b00386f0c717 # v1.2.5
+
+      # The action's macOS source is osxexperts.net, which no longer
+      # resolves, so its version lookup comes back empty and the step exits
+      # 4 (AnimMouse/setup-ffmpeg#11). Homebrew's ffmpeg-full carries the
+      # libass, freetype, harfbuzz and fontconfig that the plain ffmpeg
+      # formula drops. It is keg-only, so its bin goes on PATH explicitly,
+      # ahead of any ffmpeg the runner image already has.
+      - name: Install ffmpeg (full build, macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install ffmpeg-full
+          echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH"
 
       - run: uv sync --all-groups
 
