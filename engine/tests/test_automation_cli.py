@@ -15,6 +15,8 @@ automation contract a script actually depends on.
 from __future__ import annotations
 
 import argparse
+import asyncio
+import contextlib
 import json
 import shutil
 import subprocess
@@ -29,6 +31,8 @@ import pytest
 from conftest import free_port, serve_engine
 
 from localcut_engine import automation, cli
+from localcut_engine.backends.mock import MockBackend
+from localcut_engine.graph.model import NodeKind
 
 TOKEN = "automation-token"
 
@@ -37,6 +41,16 @@ TOKEN = "automation-token"
 def engine(tmp_path):
     with serve_engine(tmp_path, TOKEN) as url:
         yield url
+
+
+@contextlib.contextmanager
+def gate_opened(gate: threading.Event):
+    """Open `gate` on the way out, so whatever still waits at it finishes
+    and the engine can shut down."""
+    try:
+        yield
+    finally:
+        gate.set()
 
 
 def run(engine_url: str, *args: str, token: str = TOKEN) -> int:
@@ -477,7 +491,7 @@ def test_importing_over_a_shipped_workflow_name_warns_before_it_lands(engine, ca
 # -- what "render" has to mean to a script -----------------------------------
 
 
-def test_render_enqueues_work_when_the_queue_was_drained(engine, capsys):
+def test_render_enqueues_work_when_the_queue_was_drained(engine, capsys, monkeypatch):
     """`render` on a project whose jobs were cancelled has to render it.
 
     The draft path used to POST an empty patch, and `patch` re-plans only when
@@ -485,10 +499,26 @@ def test_render_enqueues_work_when_the_queue_was_drained(engine, capsys):
     nothing pending, and the command printed "render finished" and exited 0
     over a queue it had never filled. A script's next step would then export
     whatever the previous complete run left behind.
+
+    The stage jobs wait at a gate until the test has cancelled them. The mock
+    backend outruns the HTTP round trips that cancel it: on a fast runner the
+    whole project finished before the first cancel landed, which left
+    `render` nothing to do and failed this test with `pending` 0.
     """
+    gate = threading.Event()
+    execute = MockBackend.execute
+
+    async def held(self, spec, ctx):
+        # The script runs, so the screenplay expands into a graph to drain.
+        if spec.kind is not NodeKind.SCRIPT:
+            while not gate.is_set():
+                await asyncio.sleep(0.01)
+        return await execute(self, spec, ctx)
+
+    monkeypatch.setattr(MockBackend, "execute", held)
     run(engine, "create", "drained", "--json")
     project_id = json_out(capsys)["id"]
-    with automation.EngineClient(engine, TOKEN) as client:
+    with gate_opened(gate), automation.EngineClient(engine, TOKEN) as client:
         # Wait for the screenplay to expand, then cancel everything still to do.
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
