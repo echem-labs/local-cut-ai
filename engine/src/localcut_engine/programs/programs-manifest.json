@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-12-23",
   "programs": [
     {
       "id": "ffmpeg",
@@ -49,14 +49,14 @@
     },
     {
       "id": "ollama",
-      "version": "0.40.6",
+      "version": "0.40.25",
       "license": "MIT",
       "assets": [
         {
           "platform": "windows-x64",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.6/ollama-windows-amd64.zip",
-          "size": 1471164488,
-          "sha256": "e359637575302f288d76c0007c408a4be9c7376d59c4f28684d63b232a44b427",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-windows-amd64.zip",
+          "size": 1808745969,
+          "sha256": "200af8fb0c11526e1f35fff6302edd18908e571da77d30a228eeed49a73b0ec1",
           "format": "zip",
           "files": [
             {
@@ -65,39 +65,9 @@
               "size": 1097
             },
             {
-              "member": "lib/ollama/CUDNN_LICENSE.txt",
-              "path": "lib/ollama/CUDNN_LICENSE.txt",
-              "size": 1169
-            },
-            {
-              "member": "lib/ollama/CUTLASS_LICENSE.txt",
-              "path": "lib/ollama/CUTLASS_LICENSE.txt",
-              "size": 1888
-            },
-            {
-              "member": "lib/ollama/DLFCN_WIN32_COPYING",
-              "path": "lib/ollama/DLFCN_WIN32_COPYING",
-              "size": 1040
-            },
-            {
-              "member": "lib/ollama/DLPACK_LICENSE",
-              "path": "lib/ollama/DLPACK_LICENSE",
-              "size": 11546
-            },
-            {
-              "member": "lib/ollama/FMT_LICENSE",
-              "path": "lib/ollama/FMT_LICENSE",
-              "size": 1458
-            },
-            {
               "member": "lib/ollama/GO_LICENSE",
               "path": "lib/ollama/GO_LICENSE",
-              "size": 166573
-            },
-            {
-              "member": "lib/ollama/JSON_LICENSE.MIT",
-              "path": "lib/ollama/JSON_LICENSE.MIT",
-              "size": 1076
+              "size": 182211
             },
             {
               "member": "lib/ollama/LLAMA_CPP_LICENSE",
@@ -107,37 +77,7 @@
             {
               "member": "lib/ollama/LLAMA_CPP_VENDORS_LICENSE",
               "path": "lib/ollama/LLAMA_CPP_VENDORS_LICENSE",
-              "size": 7424
-            },
-            {
-              "member": "lib/ollama/MLX_C_LICENSE",
-              "path": "lib/ollama/MLX_C_LICENSE",
-              "size": 1088
-            },
-            {
-              "member": "lib/ollama/MLX_LICENSE",
-              "path": "lib/ollama/MLX_LICENSE",
-              "size": 1087
-            },
-            {
-              "member": "lib/ollama/NVTX3_LICENSE.txt",
-              "path": "lib/ollama/NVTX3_LICENSE.txt",
-              "size": 12706
-            },
-            {
-              "member": "lib/ollama/PICOJSON_LICENSE",
-              "path": "lib/ollama/PICOJSON_LICENSE",
-              "size": 1441
-            },
-            {
-              "member": "lib/ollama/XGRAMMAR_LICENSE",
-              "path": "lib/ollama/XGRAMMAR_LICENSE",
-              "size": 11558
-            },
-            {
-              "member": "lib/ollama/XGRAMMAR_NOTICE",
-              "path": "lib/ollama/XGRAMMAR_NOTICE",
-              "size": 57
+              "size": 61887
             },
             {
               "member": "lib/ollama/cuda_v12/concrt140.dll",
@@ -162,7 +102,7 @@
             {
               "member": "lib/ollama/cuda_v12/ggml-cuda.dll",
               "path": "lib/ollama/cuda_v12/ggml-cuda.dll",
-              "size": 357299592
+              "size": 515842952
             },
             {
               "member": "lib/ollama/cuda_v12/msvcp140.dll",
@@ -225,9 +165,14 @@
               "size": 477894536
             },
             {
+              "member": "lib/ollama/cuda_v13/cudart64_13.dll",
+              "path": "lib/ollama/cuda_v13/cudart64_13.dll",
+              "size": 468360
+            },
+            {
               "member": "lib/ollama/cuda_v13/ggml-cuda.dll",
               "path": "lib/ollama/cuda_v13/ggml-cuda.dll",
-              "size": 135736712
+              "size": 212123016
             },
             {
               "member": "lib/ollama/cuda_v13/msvcp140.dll",
@@ -255,6 +200,26 @@
               "size": 19336
             },
             {
+              "member": "lib/ollama/cuda_v13/nvJitLink_130_0.dll",
+              "path": "lib/ollama/cuda_v13/nvJitLink_130_0.dll",
+              "size": 88216968
+            },
+            {
+              "member": "lib/ollama/cuda_v13/nvrtc-builtins64_130.dll",
+              "path": "lib/ollama/cuda_v13/nvrtc-builtins64_130.dll",
+              "size": 4469640
+            },
+            {
+              "member": "lib/ollama/cuda_v13/nvrtc64_130_0.alt.dll",
+              "path": "lib/ollama/cuda_v13/nvrtc64_130_0.alt.dll",
+              "size": 91026824
+            },
+            {
+              "member": "lib/ollama/cuda_v13/nvrtc64_130_0.dll",
+              "path": "lib/ollama/cuda_v13/nvrtc64_130_0.dll",
+              "size": 90959752
+            },
+            {
               "member": "lib/ollama/cuda_v13/vccorlib140.dll",
               "path": "lib/ollama/cuda_v13/vccorlib140.dll",
               "size": 339848
@@ -277,77 +242,77 @@
             {
               "member": "lib/ollama/ggml-base.dll",
               "path": "lib/ollama/ggml-base.dll",
-              "size": 820104
+              "size": 895368
             },
             {
               "member": "lib/ollama/ggml-cpu-alderlake.dll",
               "path": "lib/ollama/ggml-cpu-alderlake.dll",
-              "size": 1729928
+              "size": 1862024
             },
             {
               "member": "lib/ollama/ggml-cpu-cannonlake.dll",
               "path": "lib/ollama/ggml-cpu-cannonlake.dll",
-              "size": 2003336
+              "size": 2188680
             },
             {
               "member": "lib/ollama/ggml-cpu-cascadelake.dll",
               "path": "lib/ollama/ggml-cpu-cascadelake.dll",
-              "size": 1986440
+              "size": 2159496
             },
             {
               "member": "lib/ollama/ggml-cpu-cooperlake.dll",
               "path": "lib/ollama/ggml-cpu-cooperlake.dll",
-              "size": 1984392
+              "size": 2157448
             },
             {
               "member": "lib/ollama/ggml-cpu-haswell.dll",
               "path": "lib/ollama/ggml-cpu-haswell.dll",
-              "size": 1737096
+              "size": 1872264
             },
             {
               "member": "lib/ollama/ggml-cpu-icelake.dll",
               "path": "lib/ollama/ggml-cpu-icelake.dll",
-              "size": 1993608
+              "size": 2167176
             },
             {
               "member": "lib/ollama/ggml-cpu-ivybridge.dll",
               "path": "lib/ollama/ggml-cpu-ivybridge.dll",
-              "size": 1615240
+              "size": 1749384
             },
             {
               "member": "lib/ollama/ggml-cpu-piledriver.dll",
               "path": "lib/ollama/ggml-cpu-piledriver.dll",
-              "size": 1620360
+              "size": 1755016
             },
             {
               "member": "lib/ollama/ggml-cpu-sandybridge.dll",
               "path": "lib/ollama/ggml-cpu-sandybridge.dll",
-              "size": 1634696
+              "size": 1736584
             },
             {
               "member": "lib/ollama/ggml-cpu-sapphirerapids.dll",
               "path": "lib/ollama/ggml-cpu-sapphirerapids.dll",
-              "size": 2285960
+              "size": 2459016
             },
             {
               "member": "lib/ollama/ggml-cpu-skylakex.dll",
               "path": "lib/ollama/ggml-cpu-skylakex.dll",
-              "size": 1996680
+              "size": 2181512
             },
             {
               "member": "lib/ollama/ggml-cpu-sse42.dll",
               "path": "lib/ollama/ggml-cpu-sse42.dll",
-              "size": 1259400
+              "size": 1361800
             },
             {
               "member": "lib/ollama/ggml-cpu-x64.dll",
               "path": "lib/ollama/ggml-cpu-x64.dll",
-              "size": 1246600
+              "size": 1341832
             },
             {
               "member": "lib/ollama/ggml-cpu-zen4.dll",
               "path": "lib/ollama/ggml-cpu-zen4.dll",
-              "size": 1991560
+              "size": 2165128
             },
             {
               "member": "lib/ollama/ggml.dll",
@@ -362,27 +327,27 @@
             {
               "member": "lib/ollama/libllama-common.dll",
               "path": "lib/ollama/libllama-common.dll",
-              "size": 4282248
+              "size": 4792200
             },
             {
               "member": "lib/ollama/libllama-quantize-impl.dll",
               "path": "lib/ollama/libllama-quantize-impl.dll",
-              "size": 83848
+              "size": 109960
             },
             {
               "member": "lib/ollama/libllama-server-impl.dll",
               "path": "lib/ollama/libllama-server-impl.dll",
-              "size": 2705800
+              "size": 3683720
             },
             {
               "member": "lib/ollama/libllama.dll",
               "path": "lib/ollama/libllama.dll",
-              "size": 3858824
+              "size": 4907912
             },
             {
               "member": "lib/ollama/libmtmd.dll",
               "path": "lib/ollama/libmtmd.dll",
-              "size": 1465736
+              "size": 2742152
             },
             {
               "member": "lib/ollama/libomp.dll",
@@ -402,12 +367,12 @@
             {
               "member": "lib/ollama/llama-quantize.exe",
               "path": "lib/ollama/llama-quantize.exe",
-              "size": 22920
+              "size": 23944
             },
             {
               "member": "lib/ollama/llama-server.exe",
               "path": "lib/ollama/llama-server.exe",
-              "size": 22920
+              "size": 23944
             },
             {
               "member": "lib/ollama/vulkan/concrt140.dll",
@@ -417,7 +382,7 @@
             {
               "member": "lib/ollama/vulkan/ggml-vulkan.dll",
               "path": "lib/ollama/vulkan/ggml-vulkan.dll",
-              "size": 39997832
+              "size": 7981448
             },
             {
               "member": "lib/ollama/vulkan/msvcp140.dll",
@@ -467,21 +432,21 @@
             {
               "member": "ollama.exe",
               "path": "ollama.exe",
-              "size": 27944328
+              "size": 44255112
             }
           ]
         },
         {
           "platform": "linux-x64",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.6/ollama-linux-amd64.tar.zst",
-          "size": 1438364593,
-          "sha256": "c164ab8b1b28e2a247c29719b8e404c423c5b83ae64c3ab4e59d50c7ff7fc5e0",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst",
+          "size": 1756992961,
+          "sha256": "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99",
           "format": "tar.zst",
           "files": [
             {
               "member": "bin/ollama",
               "path": "bin/ollama",
-              "size": 29963536
+              "size": 47323376
             },
             {
               "member": "lib/ollama/CPP_HTTPLIB_LICENSE",
@@ -501,7 +466,7 @@
             {
               "member": "lib/ollama/GO_LICENSE",
               "path": "lib/ollama/GO_LICENSE",
-              "size": 122002
+              "size": 137370
             },
             {
               "member": "lib/ollama/LLAMA_CPP_LICENSE",
@@ -511,7 +476,7 @@
             {
               "member": "lib/ollama/LLAMA_CPP_VENDORS_LICENSE",
               "path": "lib/ollama/LLAMA_CPP_VENDORS_LICENSE",
-              "size": 7257
+              "size": 59851
             },
             {
               "member": "lib/ollama/MLX_C_LICENSE",
@@ -574,7 +539,13 @@
             {
               "member": "lib/ollama/cuda_v12/libggml-cuda.so",
               "path": "lib/ollama/cuda_v12/libggml-cuda.so",
-              "size": 425365808
+              "size": 617137144
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libcublas.so",
+              "path": "lib/ollama/cuda_v13/libcublas.so",
+              "size": 0,
+              "link": "libcublas.so.13"
             },
             {
               "member": "lib/ollama/cuda_v13/libcublas.so.13",
@@ -588,6 +559,12 @@
               "size": 54177976
             },
             {
+              "member": "lib/ollama/cuda_v13/libcublasLt.so",
+              "path": "lib/ollama/cuda_v13/libcublasLt.so",
+              "size": 0,
+              "link": "libcublasLt.so.13"
+            },
+            {
               "member": "lib/ollama/cuda_v13/libcublasLt.so.13",
               "path": "lib/ollama/cuda_v13/libcublasLt.so.13",
               "size": 0,
@@ -597,6 +574,12 @@
               "member": "lib/ollama/cuda_v13/libcublasLt.so.13.1.1.3",
               "path": "lib/ollama/cuda_v13/libcublasLt.so.13.1.1.3",
               "size": 541607888
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libcudart.so",
+              "path": "lib/ollama/cuda_v13/libcudart.so",
+              "size": 0,
+              "link": "libcudart.so.13"
             },
             {
               "member": "lib/ollama/cuda_v13/libcudart.so.13",
@@ -612,110 +595,178 @@
             {
               "member": "lib/ollama/cuda_v13/libggml-cuda.so",
               "path": "lib/ollama/cuda_v13/libggml-cuda.so",
-              "size": 260190416
+              "size": 354759512
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvJitLink.so",
+              "path": "lib/ollama/cuda_v13/libnvJitLink.so",
+              "size": 0,
+              "link": "libnvJitLink.so.13"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvJitLink.so.13",
+              "path": "lib/ollama/cuda_v13/libnvJitLink.so.13",
+              "size": 0,
+              "link": "libnvJitLink.so.13.0.88"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvJitLink.so.13.0.88",
+              "path": "lib/ollama/cuda_v13/libnvJitLink.so.13.0.88",
+              "size": 98806736
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvfatbin.so",
+              "path": "lib/ollama/cuda_v13/libnvfatbin.so",
+              "size": 0,
+              "link": "libnvfatbin.so.13"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvfatbin.so.13",
+              "path": "lib/ollama/cuda_v13/libnvfatbin.so.13",
+              "size": 0,
+              "link": "libnvfatbin.so.13.0.85"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvfatbin.so.13.0.85",
+              "path": "lib/ollama/cuda_v13/libnvfatbin.so.13.0.85",
+              "size": 2467432
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc-builtins.so",
+              "path": "lib/ollama/cuda_v13/libnvrtc-builtins.so",
+              "size": 0,
+              "link": "libnvrtc-builtins.so.13.0"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc-builtins.so.13.0",
+              "path": "lib/ollama/cuda_v13/libnvrtc-builtins.so.13.0",
+              "size": 0,
+              "link": "libnvrtc-builtins.so.13.0.88"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc-builtins.so.13.0.88",
+              "path": "lib/ollama/cuda_v13/libnvrtc-builtins.so.13.0.88",
+              "size": 4380616
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc.so",
+              "path": "lib/ollama/cuda_v13/libnvrtc.so",
+              "size": 0,
+              "link": "libnvrtc.so.13"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc.so.13",
+              "path": "lib/ollama/cuda_v13/libnvrtc.so.13",
+              "size": 0,
+              "link": "libnvrtc.so.13.0.88"
+            },
+            {
+              "member": "lib/ollama/cuda_v13/libnvrtc.so.13.0.88",
+              "path": "lib/ollama/cuda_v13/libnvrtc.so.13.0.88",
+              "size": 109338064
             },
             {
               "member": "lib/ollama/libggml-base.so",
               "path": "lib/ollama/libggml-base.so",
               "size": 0,
-              "link": "libggml-base.so.0"
+              "link": "libggml-base.so.1"
             },
             {
-              "member": "lib/ollama/libggml-base.so.0",
-              "path": "lib/ollama/libggml-base.so.0",
+              "member": "lib/ollama/libggml-base.so.1",
+              "path": "lib/ollama/libggml-base.so.1",
               "size": 0,
-              "link": "libggml-base.so.0.27.0"
+              "link": "libggml-base.so.1.3.0"
             },
             {
-              "member": "lib/ollama/libggml-base.so.0.27.0",
-              "path": "lib/ollama/libggml-base.so.0.27.0",
-              "size": 812880
+              "member": "lib/ollama/libggml-base.so.1.3.0",
+              "path": "lib/ollama/libggml-base.so.1.3.0",
+              "size": 874480
             },
             {
               "member": "lib/ollama/libggml-cpu-alderlake.so",
               "path": "lib/ollama/libggml-cpu-alderlake.so",
-              "size": 1288456
+              "size": 1386856
             },
             {
               "member": "lib/ollama/libggml-cpu-cannonlake.so",
               "path": "lib/ollama/libggml-cpu-cannonlake.so",
-              "size": 1464584
+              "size": 1579368
             },
             {
               "member": "lib/ollama/libggml-cpu-cascadelake.so",
               "path": "lib/ollama/libggml-cpu-cascadelake.so",
-              "size": 1472776
+              "size": 1591656
             },
             {
               "member": "lib/ollama/libggml-cpu-cooperlake.so",
               "path": "lib/ollama/libggml-cpu-cooperlake.so",
-              "size": 1472776
+              "size": 1591656
             },
             {
               "member": "lib/ollama/libggml-cpu-haswell.so",
               "path": "lib/ollama/libggml-cpu-haswell.so",
-              "size": 1292552
+              "size": 1395048
             },
             {
               "member": "lib/ollama/libggml-cpu-icelake.so",
               "path": "lib/ollama/libggml-cpu-icelake.so",
-              "size": 1472776
+              "size": 1591656
             },
             {
               "member": "lib/ollama/libggml-cpu-ivybridge.so",
               "path": "lib/ollama/libggml-cpu-ivybridge.so",
-              "size": 1210760
+              "size": 1321448
             },
             {
               "member": "lib/ollama/libggml-cpu-piledriver.so",
               "path": "lib/ollama/libggml-cpu-piledriver.so",
-              "size": 1210760
+              "size": 1317352
             },
             {
               "member": "lib/ollama/libggml-cpu-sandybridge.so",
               "path": "lib/ollama/libggml-cpu-sandybridge.so",
-              "size": 1210760
+              "size": 1296872
             },
             {
               "member": "lib/ollama/libggml-cpu-sapphirerapids.so",
               "path": "lib/ollama/libggml-cpu-sapphirerapids.so",
-              "size": 1722944
+              "size": 1845920
             },
             {
               "member": "lib/ollama/libggml-cpu-skylakex.so",
               "path": "lib/ollama/libggml-cpu-skylakex.so",
-              "size": 1464584
+              "size": 1579368
             },
             {
               "member": "lib/ollama/libggml-cpu-sse42.so",
               "path": "lib/ollama/libggml-cpu-sse42.so",
-              "size": 903592
+              "size": 993800
             },
             {
               "member": "lib/ollama/libggml-cpu-x64.so",
               "path": "lib/ollama/libggml-cpu-x64.so",
-              "size": 903592
+              "size": 989704
             },
             {
               "member": "lib/ollama/libggml-cpu-zen4.so",
               "path": "lib/ollama/libggml-cpu-zen4.so",
-              "size": 1472776
+              "size": 1591656
             },
             {
               "member": "lib/ollama/libggml.so",
               "path": "lib/ollama/libggml.so",
               "size": 0,
-              "link": "libggml.so.0"
+              "link": "libggml.so.1"
             },
             {
-              "member": "lib/ollama/libggml.so.0",
-              "path": "lib/ollama/libggml.so.0",
+              "member": "lib/ollama/libggml.so.1",
+              "path": "lib/ollama/libggml.so.1",
               "size": 0,
-              "link": "libggml.so.0.27.0"
+              "link": "libggml.so.1.3.0"
             },
             {
-              "member": "lib/ollama/libggml.so.0.27.0",
-              "path": "lib/ollama/libggml.so.0.27.0",
+              "member": "lib/ollama/libggml.so.1.3.0",
+              "path": "lib/ollama/libggml.so.1.3.0",
               "size": 220784
             },
             {
@@ -733,62 +784,62 @@
               "member": "lib/ollama/libllama-common.so",
               "path": "lib/ollama/libllama-common.so",
               "size": 0,
-              "link": "libllama-common.so.0"
+              "link": "libllama-common.so.1"
             },
             {
-              "member": "lib/ollama/libllama-common.so.0",
-              "path": "lib/ollama/libllama-common.so.0",
+              "member": "lib/ollama/libllama-common.so.1",
+              "path": "lib/ollama/libllama-common.so.1",
               "size": 0,
-              "link": "libllama-common.so.0.7.0"
+              "link": "libllama-common.so.1.2.0"
             },
             {
-              "member": "lib/ollama/libllama-common.so.0.7.0",
-              "path": "lib/ollama/libllama-common.so.0.7.0",
-              "size": 4642576
+              "member": "lib/ollama/libllama-common.so.1.2.0",
+              "path": "lib/ollama/libllama-common.so.1.2.0",
+              "size": 5431896
             },
             {
               "member": "lib/ollama/libllama-quantize-impl.so",
               "path": "lib/ollama/libllama-quantize-impl.so",
-              "size": 72560
+              "size": 109672
             },
             {
               "member": "lib/ollama/libllama-server-impl.so",
               "path": "lib/ollama/libllama-server-impl.so",
-              "size": 2984688
+              "size": 4119536
             },
             {
               "member": "lib/ollama/libllama.so",
               "path": "lib/ollama/libllama.so",
               "size": 0,
-              "link": "libllama.so.0"
+              "link": "libllama.so.1"
             },
             {
-              "member": "lib/ollama/libllama.so.0",
-              "path": "lib/ollama/libllama.so.0",
+              "member": "lib/ollama/libllama.so.1",
+              "path": "lib/ollama/libllama.so.1",
               "size": 0,
-              "link": "libllama.so.0.7.0"
+              "link": "libllama.so.1.2.0"
             },
             {
-              "member": "lib/ollama/libllama.so.0.7.0",
-              "path": "lib/ollama/libllama.so.0.7.0",
-              "size": 4436560
+              "member": "lib/ollama/libllama.so.1.2.0",
+              "path": "lib/ollama/libllama.so.1.2.0",
+              "size": 5586896
             },
             {
               "member": "lib/ollama/libmtmd.so",
               "path": "lib/ollama/libmtmd.so",
               "size": 0,
-              "link": "libmtmd.so.0"
+              "link": "libmtmd.so.1"
             },
             {
-              "member": "lib/ollama/libmtmd.so.0",
-              "path": "lib/ollama/libmtmd.so.0",
+              "member": "lib/ollama/libmtmd.so.1",
+              "path": "lib/ollama/libmtmd.so.1",
               "size": 0,
-              "link": "libmtmd.so.0.7.0"
+              "link": "libmtmd.so.1.2.0"
             },
             {
-              "member": "lib/ollama/libmtmd.so.0.7.0",
-              "path": "lib/ollama/libmtmd.so.0.7.0",
-              "size": 1736688
+              "member": "lib/ollama/libmtmd.so.1.2.0",
+              "path": "lib/ollama/libmtmd.so.1.2.0",
+              "size": 3129224
             },
             {
               "member": "lib/ollama/llama-quantize",
@@ -803,7 +854,7 @@
             {
               "member": "lib/ollama/vulkan/libggml-vulkan.so",
               "path": "lib/ollama/vulkan/libggml-vulkan.so",
-              "size": 40275720
+              "size": 11846120
             }
           ]
         }
