@@ -44,12 +44,15 @@ structured output off in the SDK, leaving agents to re-parse prose.
 
 from __future__ import annotations
 
+import functools
 import re
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Literal
 
 import httpx
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 from . import __version__, automation
 from .automation import DEFAULT_ENGINE_URL, EngineClient, EngineError
@@ -332,7 +335,26 @@ def build_server(
     # missing PEM) rather than letting every later tool call repeat it.
     connect().close()
 
-    @server.tool()
+    def tool[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
+        """`server.tool()`, with an EngineError crossing as a ToolError.
+
+        The SDK hands a ToolError's message to the agent and treats every
+        other exception as a crash: the agent reads only "Error executing
+        tool <name>" and the text stays in the server log. An EngineError
+        exists to be read - the refusal that names its fix, the guard that
+        says why nothing changed - so it has to arrive as one."""
+
+        @functools.wraps(fn)
+        def call(*args: P.args, **kwargs: P.kwargs) -> R:
+            try:
+                return fn(*args, **kwargs)
+            except EngineError as exc:
+                raise ToolError(str(exc)) from exc
+
+        server.tool()(call)
+        return call
+
+    @tool
     def engine_info() -> dict[str, Any]:
         """Engine and API version, hardware profile, backend chain, which
         models this machine can run, and export_dir - the only directory
@@ -348,13 +370,13 @@ def build_server(
                 **(client.get("/system") or {}),
             }
 
-    @server.tool()
+    @tool
     def list_projects() -> dict[str, Any]:
         """All projects on the engine: id, title, mode, aspect."""
         with connect() as client:
             return {"projects": client.get("/projects") or []}
 
-    @server.tool()
+    @tool
     def create_project(
         prompt: str,
         aspect: str = "9:16",
@@ -381,7 +403,7 @@ def build_server(
         with connect() as client:
             return client.post("/projects", json=body)
 
-    @server.tool()
+    @tool
     def get_project(project_id: str) -> dict[str, Any]:
         """A project plus its scene board: per-scene status, artifacts,
         narration, and the export slot. This is what to read before and after
@@ -390,7 +412,7 @@ def build_server(
         with connect() as client:
             return client.get(f"/projects/{project_id}")
 
-    @server.tool()
+    @tool
     def get_graph(project_id: str) -> dict[str, Any]:
         """The project's story graph: every node with its id, kind, params,
         pinned state, and the edges between them. Read this before
@@ -399,7 +421,7 @@ def build_server(
         with connect() as client:
             return client.get(f"/projects/{project_id}/graph")
 
-    @server.tool()
+    @tool
     def approve(project_id: str, checkpoint: Literal["script", "storyboard"]) -> dict[str, Any]:
         """Release a beginner-mode checkpoint after the user has reviewed it:
         "script" for the screenplay, "storyboard" for the keyframes. Returns
@@ -410,7 +432,7 @@ def build_server(
         with connect() as client:
             return client.post(f"/projects/{project_id}/approve", json={"checkpoint": checkpoint})
 
-    @server.tool()
+    @tool
     def start_render(project_id: str, final: bool = False) -> dict[str, Any]:
         """Enqueue a draft render (or with final=true the final-quality
         pass), then poll render_status.
@@ -441,7 +463,7 @@ def build_server(
             "earlier_failures": sorted(str(job.get("id")) for job in earlier),
         }
 
-    @server.tool()
+    @tool
     def render_status(project_id: str, ignore_job_ids: list[str] | None = None) -> dict[str, Any]:
         """Where the render stands. done means nothing is queued or running
         - a never-rendered or checkpoint-gated project is also "done" - so
@@ -467,7 +489,7 @@ def build_server(
             jobs, export_hash=artifact, ignore_job_ids=ignore_job_ids or []
         )
 
-    @server.tool()
+    @tool
     def cancel_render(project_id: str) -> dict[str, Any]:
         """Stop a render: cancels every job still queued or rendering and
         returns how many were cancelled. "Stop it" is an ordinary request,
@@ -488,7 +510,7 @@ def build_server(
                     continue
         return {"cancelled": cancelled}
 
-    @server.tool()
+    @tool
     def edit_project(
         project_id: str, instruction: str, scope: str = "project", dry_run: bool = True
     ) -> dict[str, Any]:
@@ -508,7 +530,7 @@ def build_server(
         # the engine's response carries only the other two.
         return {**(result or {}), "scope": scope}
 
-    @server.tool()
+    @tool
     def apply_edit(
         project_id: str, plan: dict[str, Any], scope: str, revision: str
     ) -> dict[str, Any]:
@@ -525,7 +547,7 @@ def build_server(
         with connect() as client:
             return client.post(f"/projects/{project_id}/edit/apply", json=body)
 
-    @server.tool()
+    @tool
     def patch_project(project_id: str, ops: list[dict[str, Any]]) -> dict[str, Any]:
         """Apply raw graph ops (set_params, set_seed, set_model, pin, unpin,
         add_node, remove_node, connect, disconnect, select_take, add_scene,
@@ -540,7 +562,7 @@ def build_server(
         with connect() as client:
             return client.post(f"/projects/{project_id}/patch", json={"ops": ops})
 
-    @server.tool()
+    @tool
     def undo(project_id: str) -> dict[str, Any]:
         """Revert the most recent graph edit. Re-renders nothing that already
         existed: prior artifacts are content-addressed and still cached."""
@@ -548,14 +570,14 @@ def build_server(
         with connect() as client:
             return client.post(f"/projects/{project_id}/undo")
 
-    @server.tool()
+    @tool
     def redo(project_id: str) -> dict[str, Any]:
         """Re-apply the edit the last undo reverted."""
         project_id = _project_id(project_id)
         with connect() as client:
             return client.post(f"/projects/{project_id}/redo")
 
-    @server.tool()
+    @tool
     def project_history(project_id: str) -> dict[str, Any]:
         """Undo/redo stack depths, what the next undo or redo would change,
         and the save points. Read this before undoing blind."""
@@ -563,7 +585,7 @@ def build_server(
         with connect() as client:
             return client.get(f"/projects/{project_id}/history")
 
-    @server.tool()
+    @tool
     def export_video(
         project_id: str,
         out_path: str,
