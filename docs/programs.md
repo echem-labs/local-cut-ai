@@ -38,9 +38,10 @@ with no admin rights and nothing written outside the data dir. Removing the
 folder removes the program.
 
 FFmpeg's copy is a month-end LGPL build from
-[BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), pinned by URL,
-size and SHA-256 in `engine/src/localcut_engine/programs/programs-manifest.json`.
-BtbN keeps the last build of each month for two years and deletes most others
+[FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds),
+pinned by URL, size and SHA-256 in
+`engine/src/localcut_engine/programs/programs-manifest.json`. FFmpeg-Builds
+keeps the last build of each month for two years and deletes most others
 within weeks, which is why the pin is always a month-end one. Only `ffmpeg`
 and `ffprobe` are kept, beside a `program.json` that records which build they
 are. There is no managed setup on macOS or on Linux for ARM: install FFmpeg
@@ -407,7 +408,7 @@ check`. It compares each pin with what upstream has, by the rule that pin
 follows:
 
 - FFmpeg: the LGPL build of FFmpeg's newest release branch in the newest
-  month-end build of BtbN/FFmpeg-Builds whose month has ended.
+  month-end build of FFmpeg-Builds/FFmpeg-Builds whose month has ended.
 - Ollama: the newest release that is not marked as a prerelease.
 - ComfyUI: the newest release with all four portable builds, once it is
   three days old. 0.42.0 had a fix release three hours after it shipped.
@@ -416,7 +417,7 @@ follows:
 
 For each program with a newer build the workflow runs `pin-programs.py pin`
 and opens one pull request with what it wrote, on `pins/<program>-<version>`
-(for FFmpeg the version and the date of BtbN's build, such as
+(for FFmpeg the version and the date of the FFmpeg-Builds build, such as
 `pins/ffmpeg-9.0.2-2026-09-30`). A program is left alone while that branch
 or a pull request from it exists, open or closed, so closing a bump without
 merging it turns that version down.
@@ -490,7 +491,7 @@ answered after the end.
 {
   "platform": "linux-x64",
   "programs_dir": "/home/me/.localcut/programs",
-  "programs_bytes": 2539916732,
+  "programs_bytes": 2539916741,
   "disk_free_bytes": 15032385536,
   "bin_dir": "/home/me/.localcut/bin",
   "models_dir": "/home/me/.localcut/models",
@@ -506,7 +507,7 @@ answered after the end.
       "checks": { "draws_text": true },
       "managed": {
         "location": "/home/me/.localcut/programs/ffmpeg",
-        "bytes": 284840101,
+        "bytes": 284840110,
         "version": "9.0.2",
         "current": true,
         "in_use": true
@@ -516,7 +517,7 @@ answered after the end.
         "unavailable_reason": null,
         "takes_effect": true,
         "version": "9.0.2",
-        "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/...",
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/...",
         "download_bytes": 137863452,
         "install_bytes": 284839696,
         "gpu": null,
@@ -833,7 +834,7 @@ holds one of its files open (Windows will not move the folder then).
 {"type": "program.setup.done", "program": "ffmpeg", "version": "9.0.2", "location": "/home/me/.localcut/programs/ffmpeg/ffmpeg", "in_use": true, "draws_text": true}
 {"type": "program.setup.failed", "program": "ffmpeg", "reason": "checksum_mismatch", "error": "the download's SHA-256 is ..."}
 {"type": "program.setup.cancelled", "program": "ffmpeg"}
-{"type": "program.removed", "program": "ffmpeg", "freed_bytes": 284840101}
+{"type": "program.removed", "program": "ffmpeg", "freed_bytes": 284840110}
 {"type": "program.setup.done", "program": "ollama", "version": "0.40.6", "location": "/home/me/.localcut/programs/ollama/bin/ollama", "in_use": true, "draws_text": null, "model": "qwen3:8b"}
 {"type": "program.server", "program": "ollama", "state": "running", "reason": null}
 ```

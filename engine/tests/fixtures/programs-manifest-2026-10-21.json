@@ -1,0 +1,26 @@
+{
+  "programs": [
+    {
+      "id": "ffmpeg",
+      "version": "9.0.2",
+      "assets": [
+        {
+          "platform": "windows-x64",
+          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-win64-lgpl-9.0.zip"
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08/ffmpeg-n9.0.2-17-g2a571b6068-linux64-lgpl-9.0.tar.xz"
+        }
+      ]
+    },
+    {
+      "id": "ollama",
+      "version": "0.40.6"
+    },
+    {
+      "id": "comfyui",
+      "version": "0.42.1"
+    }
+  ]
+}

@@ -66,7 +66,7 @@ _REAL_PAIR = (
     _REAL_FFMPEG is not None
     and Path(_REAL_FFMPEG).with_name(f"ffprobe{Path(_REAL_FFMPEG).suffix}").is_file()
 )
-# The folder every test archive unpacks from, the way BtbN's do.
+# The folder every test archive unpacks from, the way FFmpeg-Builds' do.
 _TOP = "ffmpeg-n0.0-test-build"
 # What a held response sends before it stops, so the setup has bytes on disk
 # to report.
@@ -439,8 +439,9 @@ def test_the_packaged_pins_are_exact_month_end_builds():
     """What the setup screen prints is read straight off these entries, so
     every number has to be the release's own: the asset size and the SHA-256
     GitHub publishes in its `digest` field, and the sizes of the two files
-    LocalCut keeps. BtbN deletes every build but the 14 newest and the last
-    one of each month, so only a month-end build stays downloadable."""
+    LocalCut keeps. FFmpeg-Builds deletes every build but the 14 newest and
+    the last one of each month, so only a month-end build stays
+    downloadable."""
     pins = program_manifest.load_programs_manifest()
     ffmpeg = pins.program("ffmpeg")
     assert ffmpeg is not None
@@ -448,12 +449,12 @@ def test_the_packaged_pins_are_exact_month_end_builds():
     assert platforms == {"windows-x64", "linux-x64"}
 
     release = re.compile(
-        r"https://github\.com/BtbN/FFmpeg-Builds/releases/download/"
+        r"https://github\.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/"
         r"autobuild-(\d{4})-(\d{2})-(\d{2})-\d{2}-\d{2}/[^/]+$"
     )
     for asset in ffmpeg.assets:
         tag = release.match(asset.url)
-        assert tag, f"{asset.url} is not a BtbN autobuild asset"
+        assert tag, f"{asset.url} is not an FFmpeg-Builds autobuild asset"
         year, month, day = (int(part) for part in tag.groups())
         assert day == calendar.monthrange(year, month)[1], f"{asset.url} is not a month-end build"
         assert re.fullmatch(r"[0-9a-f]{64}", asset.sha256)
