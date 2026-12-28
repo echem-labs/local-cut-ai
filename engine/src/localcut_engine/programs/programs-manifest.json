@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-12-28",
   "programs": [
     {
       "id": "ffmpeg",
@@ -811,7 +811,7 @@
     },
     {
       "id": "comfyui",
-      "version": "0.42.1",
+      "version": "0.50.0",
       "license": "GPL-3.0-only",
       "assets": [
         {
@@ -821,14 +821,14 @@
             "nvidia_driver": "580",
             "compute_capability": "7.5"
           },
-          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.42.1/ComfyUI_windows_portable_nvidia.7z",
-          "size": 2018444114,
-          "sha256": "496afd18790ec685d99ebba2edf200d7371a29fbdd3a992bb0f4f52f244a6874",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z",
+          "size": 1970315900,
+          "sha256": "ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d",
           "format": "7z",
           "tree": {
             "root": "ComfyUI_windows_portable",
-            "files": 61957,
-            "bytes": 4444541117
+            "files": 65531,
+            "bytes": 4535225384
           }
         },
         {
@@ -838,40 +838,40 @@
           "requires": {
             "nvidia_driver": "525"
           },
-          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.42.1/ComfyUI_windows_portable_nvidia_cu126.7z",
-          "size": 1910153206,
-          "sha256": "0506abc6563ea5928a052fe0bc0b32c2a063098558bd593fe39345a27f1e47fc",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia_cu126.7z",
+          "size": 1861634192,
+          "sha256": "13708eed38230bd4da56f689d46dea0e9308dcf487381baff997553f46b5d309",
           "format": "7z",
           "tree": {
             "root": "ComfyUI_windows_portable",
-            "files": 61957,
-            "bytes": 5619088436
+            "files": 65531,
+            "bytes": 5710086941
           }
         },
         {
           "platform": "windows-x64",
           "gpu": "amd",
-          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.42.1/ComfyUI_windows_portable_amd.7z",
-          "size": 1636139353,
-          "sha256": "8af051e342de65e5ca2d9f43a5f0b11a6377da10bd96159dc41e8722cc5841fc",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_amd.7z",
+          "size": 1587621825,
+          "sha256": "e225d57f159956f0625d7118ce92f6a370e01d71751b7440c55cb3ed8baf7563",
           "format": "7z",
           "tree": {
             "root": "ComfyUI_windows_portable",
-            "files": 67153,
-            "bytes": 6191685727
+            "files": 70728,
+            "bytes": 6282686164
           }
         },
         {
           "platform": "windows-x64",
           "gpu": "intel",
-          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.42.1/ComfyUI_windows_portable_intel.7z",
-          "size": 1451207360,
-          "sha256": "a1e03d31ea364af2f80820461cd0c5ae5bbba4b562c023c1f43b2cf65541d4ab",
+          "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_intel.7z",
+          "size": 1403003776,
+          "sha256": "85404bb9242ed73f56c0eef7eb67f766433632744ecd93bfbb4789f6a146bbc7",
           "format": "7z",
           "tree": {
             "root": "ComfyUI_windows_portable",
-            "files": 64420,
-            "bytes": 5351586975
+            "files": 67995,
+            "bytes": 5442517587
           }
         },
         {
@@ -881,24 +881,24 @@
             "nvidia_driver": "580",
             "compute_capability": "7.5"
           },
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.42.1.tar.gz",
-          "size": 12744607,
-          "sha256": "8fb71e51c10c6261fe8dcfdbebe550a1d4ec6b74b6c57515e1b7313dbe4a215b",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.50.0.tar.gz",
+          "size": 13270364,
+          "sha256": "c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb",
           "format": "tar.gz",
           "tree": {
-            "root": "ComfyUI-0.42.1",
-            "files": 1302,
-            "bytes": 49046770,
+            "root": "ComfyUI-0.50.0",
+            "files": 1416,
+            "bytes": 51510162,
             "links": 0
           },
           "environment": {
             "runtime": "cpython",
             "lock": "pylock.comfyui-cu130.toml",
-            "lock_sha256": "73822b370d54b09b47d5ee4d216c5ac97cf5c11679a06e824fbfc79e821a3124",
-            "wheels": 103,
-            "wheel_bytes": 3792633099,
-            "files": 50668,
-            "bytes": 7051890003,
+            "lock_sha256": "754bc17fc298018db08196bde81dff041278af4993e95898dc47e174946a26cc",
+            "wheels": 107,
+            "wheel_bytes": 4056559414,
+            "files": 54688,
+            "bytes": 7434908277,
             "links": 1048
           }
         },
@@ -909,96 +909,96 @@
           "requires": {
             "nvidia_driver": "525"
           },
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.42.1.tar.gz",
-          "size": 12744607,
-          "sha256": "8fb71e51c10c6261fe8dcfdbebe550a1d4ec6b74b6c57515e1b7313dbe4a215b",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.50.0.tar.gz",
+          "size": 13270364,
+          "sha256": "c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb",
           "format": "tar.gz",
           "tree": {
-            "root": "ComfyUI-0.42.1",
-            "files": 1302,
-            "bytes": 49046770,
+            "root": "ComfyUI-0.50.0",
+            "files": 1416,
+            "bytes": 51510162,
             "links": 0
           },
           "environment": {
             "runtime": "cpython",
             "lock": "pylock.comfyui-cu126.toml",
-            "lock_sha256": "54a0c302ea0b90468209c660166fafdc47a848c7e9572d15f89b1d12850f537f",
-            "wheels": 103,
-            "wheel_bytes": 4438831287,
-            "files": 50719,
-            "bytes": 8110254009,
+            "lock_sha256": "f68ec4999ff0909fbdfaa1518c7a7dd59002ca45d6d0b6ceaf7ddc3eef79eec9",
+            "wheels": 107,
+            "wheel_bytes": 4695125852,
+            "files": 54686,
+            "bytes": 8462758755,
             "links": 1048
           }
         },
         {
           "platform": "linux-x64",
           "gpu": "amd",
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.42.1.tar.gz",
-          "size": 12744607,
-          "sha256": "8fb71e51c10c6261fe8dcfdbebe550a1d4ec6b74b6c57515e1b7313dbe4a215b",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.50.0.tar.gz",
+          "size": 13270364,
+          "sha256": "c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb",
           "format": "tar.gz",
           "tree": {
-            "root": "ComfyUI-0.42.1",
-            "files": 1302,
-            "bytes": 49046770,
+            "root": "ComfyUI-0.50.0",
+            "files": 1416,
+            "bytes": 51510162,
             "links": 0
           },
           "environment": {
             "runtime": "cpython",
             "lock": "pylock.comfyui-rocm72.toml",
-            "lock_sha256": "2f1b69f75e1afa556d2ba3876b7af1fbea88343fa1ee5aa3eb4ddb58c3a71ec3",
-            "wheels": 85,
-            "wheel_bytes": 7376668359,
-            "files": 55552,
-            "bytes": 17206117657,
+            "lock_sha256": "314b624c9f337b0c161aac1b7988adbd182bad5d309cad8dd16d6e1fd9149fa2",
+            "wheels": 89,
+            "wheel_bytes": 7634307111,
+            "files": 59575,
+            "bytes": 17569270846,
             "links": 1048
           }
         },
         {
           "platform": "linux-x64",
           "gpu": "intel",
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.42.1.tar.gz",
-          "size": 12744607,
-          "sha256": "8fb71e51c10c6261fe8dcfdbebe550a1d4ec6b74b6c57515e1b7313dbe4a215b",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.50.0.tar.gz",
+          "size": 13270364,
+          "sha256": "c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb",
           "format": "tar.gz",
           "tree": {
-            "root": "ComfyUI-0.42.1",
-            "files": 1302,
-            "bytes": 49046770,
+            "root": "ComfyUI-0.50.0",
+            "files": 1416,
+            "bytes": 51510162,
             "links": 0
           },
           "environment": {
             "runtime": "cpython",
             "lock": "pylock.comfyui-xpu.toml",
-            "lock_sha256": "ce66fd6f52fb198884c3021247cd30695a84deb8ea74b80dcf251b6ecbaefe2c",
-            "wheels": 108,
-            "wheel_bytes": 3217881040,
-            "files": 52164,
-            "bytes": 8687367605,
+            "lock_sha256": "e6b87b786ca106c55e7d143dd88af2c428fdada1204f2a3657896b5b47bf9856",
+            "wheels": 112,
+            "wheel_bytes": 3475527106,
+            "files": 56187,
+            "bytes": 9050540229,
             "links": 1048
           }
         },
         {
           "platform": "linux-x64",
           "build": "cpu",
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.42.1.tar.gz",
-          "size": 12744607,
-          "sha256": "8fb71e51c10c6261fe8dcfdbebe550a1d4ec6b74b6c57515e1b7313dbe4a215b",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.50.0.tar.gz",
+          "size": 13270364,
+          "sha256": "c191c43fdf60f40005f546c9a7c4e140a576fc6e655269049ab58264eaba80cb",
           "format": "tar.gz",
           "tree": {
-            "root": "ComfyUI-0.42.1",
-            "files": 1302,
-            "bytes": 49046770,
+            "root": "ComfyUI-0.50.0",
+            "files": 1416,
+            "bytes": 51510162,
             "links": 0
           },
           "environment": {
             "runtime": "cpython",
             "lock": "pylock.comfyui-cpu.toml",
-            "lock_sha256": "8096245b40fd24344320d6f0be5791612626daa60cadcfe7f0dee3a084a4cc23",
-            "wheels": 84,
-            "wheel_bytes": 984411748,
-            "files": 49805,
-            "bytes": 2298997851,
+            "lock_sha256": "b356c2a809d3eec2b9e576ef557471e8713d051cfbb05994432d72a5a44ff58f",
+            "wheels": 88,
+            "wheel_bytes": 1242057914,
+            "files": 53828,
+            "bytes": 2662170475,
             "links": 1048
           }
         }
