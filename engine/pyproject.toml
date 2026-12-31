@@ -10,7 +10,7 @@ description = "LocalCut AI engine — Python orchestrator: story graph, job queu
 # downloads the newest CPython and then cannot install it, which is how
 # every Linux CI job broke when 3.15.0 came out. Lift it and re-run `uv lock`
 # once ctranslate2 ships 3.15 wheels.
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.15,<3.16"
 license = "Apache-2.0"
 dependencies = [
     "fastapi>=0.139.2",

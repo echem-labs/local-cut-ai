@@ -8,7 +8,7 @@
 # and processes untrusted media, so a mutable `latest` tag would be an
 # unverified-code supply-chain hole. Bump the pins deliberately.
 
-FROM python:3.14.1-slim
+FROM python:3.15.3-slim
 
 # LGPL-only FFmpeg static build — the licensing policy excludes GPL x264/
 # x265, which distro ffmpeg packages compile in.
@@ -50,7 +50,7 @@ RUN echo "${FFMPEG_SHA256}  /tmp/ffmpeg.tar.xz" | sha256sum -c - \
     && install -m 755 /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe /usr/local/bin/ \
     && rm -rf /tmp/ffmpeg*
 
-COPY --from=ghcr.io/astral-sh/uv:0.9.7 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /usr/local/bin/
 
 WORKDIR /app
 COPY pyproject.toml uv.lock ./

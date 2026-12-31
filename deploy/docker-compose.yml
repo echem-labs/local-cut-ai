@@ -59,7 +59,7 @@ services:
   ollama:
     # Pinned for the same reason the engine's FFmpeg is: this box is
     # network-exposed, and a floating tag is unverified code on every pull.
-    image: ollama/ollama:0.33.3
+    image: ollama/ollama:0.40.26
     restart: unless-stopped
     volumes:
       - ollama:/root/.ollama
